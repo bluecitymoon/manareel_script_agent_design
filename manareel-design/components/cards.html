@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cards / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="../tokens/colors.html">Tokens</a>
+        <a href="./buttons.html" class="is-active">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Components · Cards</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">卡片 / <em>Project · Character · Episode</em></h1>
+        <p class="docs-hero__sub" style="margin:0">三种业务卡片，外加向导大卡 wcard。</p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.project-card · 项目卡</h2>
+        </div>
+        <div class="preview" style="padding:1.4rem">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(248px, 1fr)); gap:1rem">
+            <article class="project-card">
+              <div class="project-card__cover"><span>霓虹残码</span></div>
+              <div class="project-card__body">
+                <span class="project-card__title">霓虹残码：义肢里的姐姐</span>
+                <div class="project-card__meta">
+                  <span>2026-05-08 · 草稿</span>
+                  <button class="project-card__more">⋯</button>
+                </div>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-card__cover project-card__cover--alt"><span>玻璃后的秘密</span></div>
+              <div class="project-card__body">
+                <span class="project-card__title">《玻璃后的秘密》</span>
+                <div class="project-card__meta">
+                  <span>2026-05-07 · 8 集</span>
+                  <button class="project-card__more">⋯</button>
+                </div>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-card__cover project-card__cover--ink"><span>— 示例 —</span></div>
+              <div class="project-card__body">
+                <span class="project-card__title">示例工程</span>
+                <div class="project-card__meta">
+                  <span>了解漫剧工作流</span>
+                  <button class="project-card__more">⋯</button>
+                </div>
+              </div>
+            </article>
+            <article class="project-card project-card--new">
+              <div style="font-size: 1.6rem; line-height: 1; margin-bottom: 0.5rem; color: var(--cyan-bright); text-shadow: var(--neon-text-glow)">+</div>
+              <strong style="font-size: 0.95rem; color: var(--text)">新建项目</strong>
+              <span style="font-size: 0.78rem; margin-top: 0.3rem">从一句话开始，或导入现有素材</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.character-card · 角色卡</h2>
+        </div>
+        <div class="preview">
+          <div class="character-card">
+            <div class="character-card__head">
+              <span class="character-card__title">林夏 <em>主角</em></span>
+              <button class="btn btn--text btn--sm">移除</button>
+            </div>
+            <div class="character-card__grid">
+              <div class="character-card__row">
+                <span>形象描述</span>
+                <p>二十多岁，齐耳短发，右侧太阳穴有一道浅疤，常穿沾油工装，右臂为暗银色机械义肢。</p>
+              </div>
+              <div class="character-card__row">
+                <span>性格设定</span>
+                <p>沉默寡言，观察力敏锐，外冷内热；面对不公会爆发出惊人的勇气。</p>
+              </div>
+              <div class="character-card__row is-full">
+                <span>主角核心动机</span>
+                <p>查明姐姐死亡的真相，为姐姐报仇，揭露科技公司的阴谋。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.episode-card · 剧集卡</h2>
+        </div>
+        <div class="preview">
+          <div class="episode-card">
+            <div class="episode-card__head">
+              <span class="episode-card__title">第 1 集 <em>· 午夜的代码</em></span>
+              <span class="pill pill--cyan">主角登场</span>
+            </div>
+            <div class="episode-card__body">场景：林夏的修理铺—内—夜
+△ 昏暗的修理铺里，只有一盏破旧的霓虹灯管在闪烁。
+△ 墙上的电子时钟跳到午夜十二点，林夏停下手中的活。
+△ 突然，她的右臂义肢猛地抬起，不受控制地抓过桌上的电子画板。
+林夏：「你干什么！」</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.wcard · 向导大卡</h2>
+          <span class="docs-section__hint">head + body + foot</span>
+        </div>
+        <div class="preview" style="padding:0">
+          <div class="wcard">
+            <div class="wcard__head">
+              <p class="wcard__eyebrow">Step 2 · Review &amp; refine</p>
+              <h2 class="wcard__title">这是 ManaReel 给出的<em>一稿</em>，你来定型。</h2>
+            </div>
+            <div class="wcard__body">
+              <div class="field-row">
+                <label class="field-label">剧名 <small>title</small></label>
+                <input class="field-input" value="霓虹残码：义肢里的姐姐" />
+              </div>
+            </div>
+            <div class="wcard__foot">
+              <div style="display: inline-flex; gap: 0.4rem">
+                <button class="btn btn--ghost btn--sm">← 上一步</button>
+                <button class="btn btn--ghost btn--sm">⟳ 重新生成</button>
+              </div>
+              <div style="display: inline-flex; align-items: center; gap: 0.65rem">
+                <span class="pill pill--success">✓ 已通过校验</span>
+                <button class="btn btn--primary">保存并进入编辑 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / components · cards</p>
+    </main>
+  </body>
+</html>

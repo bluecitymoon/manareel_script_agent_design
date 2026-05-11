@@ -1,0 +1,91 @@
+/* ==========================================================
+   ManaReel · Design Tokens
+   暗色 + cyan/紫 霓虹色板（lifted from manareel.com）
+   所有产品页面只需要先 import 这个文件即可拿到主题。
+   ========================================================== */
+
+:root {
+  /* ── 表面 / Surfaces ───────────────────────────── */
+  --bg: #000000;
+  --bg-elev: #0a0a0a;
+  --bg-mid: #121214;
+  --surface: rgba(0, 0, 0, 0.55);          /* 半透明卡片底 */
+  --surface-solid: #161618;
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+
+  /* ── 边框 / Borders ────────────────────────────
+     冷色淡紫白，低不透明，是 manareel 视觉的标志之一 */
+  --border: rgba(208, 212, 241, 0.16);
+  --border-strong: rgba(208, 212, 241, 0.28);
+  --border-faint: rgba(208, 212, 241, 0.08);
+
+  /* ── 文字 / Type colors ─────────────────────── */
+  --text: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-faint: rgba(255, 255, 255, 0.38);
+
+  /* ── 强调色 · 青色家族 / Accent (cyan) ────── */
+  --cyan: #06b6d4;
+  --cyan-bright: #22d3ee;
+  --cyan-tint: rgba(6, 182, 212, 0.2);
+  --cyan-glow-inner: rgba(16, 185, 214, 0.85);
+  --cyan-50: #ecfeff;
+
+  /* ── 副色 · 紫红 / Secondary (fuchsia) ────── */
+  --fuchsia: #c026d3;
+  --fuchsia-soft: rgba(192, 38, 211, 0.22);
+
+  /* ── 状态 / Status ─────────────────────────── */
+  --success: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+
+  /* ── 阴影 + 霓虹光晕 / Shadows + glow ────── */
+  --neon-text-glow:
+    rgba(16, 185, 214, 0.85) 0 0 1px,
+    rgba(34, 211, 238, 0.45) 0 0 16px,
+    rgba(192, 38, 211, 0.28) 0 0 32px;
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-cyan: 0 0 0 1px rgba(6, 182, 212, 0.45),
+                 0 0 24px rgba(6, 182, 212, 0.18);
+
+  /* ── 圆角 / Radii ──────────────────────────── */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 9999px;
+
+  /* ── 字体 / Type ───────────────────────────── */
+  --font-sans: 'Quicksand', -apple-system, BlinkMacSystemFont,
+               'PingFang SC', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular,
+               Menlo, monospace;
+}
+
+/* ── 全局基线 / Base ───────────────────────────
+   想要继承 ManaReel 主题的页面都应当应用这一段 */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 50% -10%,
+      rgba(192, 38, 211, 0.12), transparent 60%),
+    radial-gradient(ellipse 1000px 500px at 50% 110%,
+      rgba(6, 182, 212, 0.10), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01' on;
+  min-height: 100vh;
+}

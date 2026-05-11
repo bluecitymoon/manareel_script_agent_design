@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaReel · Design System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens/tokens.css" />
+    <link rel="stylesheet" href="./components/components.css" />
+    <link rel="stylesheet" href="./assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="./index.html" class="is-active">概览</a>
+        <a href="./tokens/colors.html">Tokens</a>
+        <a href="./components/buttons.html">组件</a>
+        <a href="./pages/home.html">页面示例</a>
+        <a href="./docs/README.md">文档</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero">
+        <p class="docs-hero__eyebrow">A studio for short-drama makers</p>
+        <h1 class="docs-hero__title">ManaReel · <em>Design System</em></h1>
+        <p class="docs-hero__sub">
+          抽取自 ManaReel 漫剧工作台 mockup 的暗色 + 霓虹色板设计语言。这里放着色板、字体、阴影、组件预览与三屏完整页面示例。
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">Design Tokens</h2>
+          <span class="docs-section__hint">color · type · effect</span>
+        </div>
+        <div class="docs-grid">
+          <a class="docs-card" href="./tokens/colors.html">
+            <p class="docs-card__eyebrow">Tokens · 01</p>
+            <h3 class="docs-card__title">色板 / Colors</h3>
+            <p class="docs-card__sub">背景、边框、文字、青/紫强调色与状态色一览。</p>
+          </a>
+          <a class="docs-card" href="./tokens/typography.html">
+            <p class="docs-card__eyebrow">Tokens · 02</p>
+            <h3 class="docs-card__title">字体 / Typography</h3>
+            <p class="docs-card__sub">Quicksand + JetBrains Mono，含字号与字重示例。</p>
+          </a>
+          <a class="docs-card" href="./tokens/effects.html">
+            <p class="docs-card__eyebrow">Tokens · 03</p>
+            <h3 class="docs-card__title">效果 / Shadow & Radius</h3>
+            <p class="docs-card__sub">霓虹 glow、卡片阴影、圆角与背景渐晕规范。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">Components</h2>
+          <span class="docs-section__hint">原子 → 模块</span>
+        </div>
+        <div class="docs-grid">
+          <a class="docs-card" href="./components/buttons.html">
+            <p class="docs-card__eyebrow">Atoms</p>
+            <h3 class="docs-card__title">按钮 / Buttons</h3>
+            <p class="docs-card__sub">primary · ghost · text · 圆形 send-btn。</p>
+          </a>
+          <a class="docs-card" href="./components/pills.html">
+            <p class="docs-card__eyebrow">Atoms</p>
+            <h3 class="docs-card__title">徽章 / Pills · Chips</h3>
+            <p class="docs-card__sub">pill / chip / system-chip 三类语义胶囊。</p>
+          </a>
+          <a class="docs-card" href="./components/forms.html">
+            <p class="docs-card__eyebrow">Forms</p>
+            <h3 class="docs-card__title">表单 / Inputs · Select</h3>
+            <p class="docs-card__sub">输入框、文本域、下拉、画幅选择卡。</p>
+          </a>
+          <a class="docs-card" href="./components/nav.html">
+            <p class="docs-card__eyebrow">Navigation</p>
+            <h3 class="docs-card__title">导航 / Appbar · Stepper · Rail</h3>
+            <p class="docs-card__sub">顶栏、步骤条、左侧工具轨。</p>
+          </a>
+          <a class="docs-card" href="./components/cards.html">
+            <p class="docs-card__eyebrow">Cards</p>
+            <h3 class="docs-card__title">卡片 / Project · Episode · Wcard</h3>
+            <p class="docs-card__sub">项目卡、角色卡、剧集卡、向导大卡。</p>
+          </a>
+          <a class="docs-card" href="./components/chat.html">
+            <p class="docs-card__eyebrow">Modules</p>
+            <h3 class="docs-card__title">会话 / Chat & Composer</h3>
+            <p class="docs-card__sub">三种气泡风格、配置块、底部输入条。</p>
+          </a>
+          <a class="docs-card" href="./components/inspector.html">
+            <p class="docs-card__eyebrow">Modules</p>
+            <h3 class="docs-card__title">检视器 / Wallet · Role-chip</h3>
+            <p class="docs-card__sub">余额块、剧本摘要、角色快捷条。</p>
+          </a>
+          <a class="docs-card" href="./components/canvas.html">
+            <p class="docs-card__eyebrow">Modules</p>
+            <h3 class="docs-card__title">画布 / Storyboard Node</h3>
+            <p class="docs-card__sub">分镜节点四种氛围色与占位状态。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">页面示例</h2>
+          <span class="docs-section__hint">3 screens</span>
+        </div>
+        <div class="docs-grid">
+          <a class="docs-card" href="./pages/home.html">
+            <p class="docs-card__eyebrow">Screen 01</p>
+            <h3 class="docs-card__title">首页 / Home</h3>
+            <p class="docs-card__sub">英雄区 · 灵感输入 composer · 项目网格。</p>
+          </a>
+          <a class="docs-card" href="./pages/wizard.html">
+            <p class="docs-card__eyebrow">Screen 02</p>
+            <h3 class="docs-card__title">向导 / Generate &amp; Review</h3>
+            <p class="docs-card__sub">stepper + wcard，从一句话到完整角色与分集。</p>
+          </a>
+          <a class="docs-card" href="./pages/editor.html">
+            <p class="docs-card__eyebrow">Screen 03</p>
+            <h3 class="docs-card__title">剧集编辑器 / Editor</h3>
+            <p class="docs-card__sub">rail + chat + 分镜画布 + inspector 四栏。</p>
+          </a>
+          <a class="docs-card" href="./pages/base-settings.html">
+            <p class="docs-card__eyebrow">Screen 04</p>
+            <h3 class="docs-card__title">基础设定 / Base Settings</h3>
+            <p class="docs-card__sub">画风网格 · 元数据栅格 · 系统开关 · 创作定位 chip 群（仿剧火 AI）。</p>
+          </a>
+          <a class="docs-card" href="./pages/outline-script.html">
+            <p class="docs-card__eyebrow">Screen 05</p>
+            <h3 class="docs-card__title">大纲与剧本 / Outline & Script</h3>
+            <p class="docs-card__sub">紫青渐变项目概览卡 + 6 集列表，每集带状态 pill 与视频生成入口（仿剧火 AI）。</p>
+          </a>
+          <a class="docs-card" href="./pages/characters.html">
+            <p class="docs-card__eyebrow">Screen 06</p>
+            <h3 class="docs-card__title">角色设定 / Characters</h3>
+            <p class="docs-card__sub">主角/配角/反派三色左缘 + 4 联肖像条 + 造型 tab + 性格 chip（仿剧火 AI）。</p>
+          </a>
+          <a class="docs-card" href="./pages/scenes.html">
+            <p class="docs-card__eyebrow">Screen 07</p>
+            <h3 class="docs-card__title">场景设定 / Scenes</h3>
+            <p class="docs-card__sub">2×2 概念图栅格 + 6 色氛围色板条 + 视觉描述（仿剧火 AI 9 个场景）。</p>
+          </a>
+          <a class="docs-card" href="./pages/full-mockup.html">
+            <p class="docs-card__eyebrow">All-in-one</p>
+            <h3 class="docs-card__title">原始 mockup</h3>
+            <p class="docs-card__sub">单文件原始稿，三屏在顶部 tab 中切换。</p>
+          </a>
+        </div>
+      </section>
+
+      <p class="docs-footer">
+        manareel-design · derived from ManaReel mockup · 暗色 + 霓虹色板
+      </p>
+    </main>
+  </body>
+</html>

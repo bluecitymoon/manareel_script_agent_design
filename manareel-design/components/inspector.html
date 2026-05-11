@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inspector / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="../tokens/colors.html">Tokens</a>
+        <a href="./buttons.html" class="is-active">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Components · Inspector</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">检视器 / <em>Wallet · Summary · Role-chip</em></h1>
+        <p class="docs-hero__sub" style="margin:0">编辑器右侧栏使用的几种模块化卡片。</p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.wallet · 余额条</h2>
+        </div>
+        <div class="preview" style="max-width:340px">
+          <div class="wallet" style="margin:0">
+            <div class="wallet__metric">
+              <span>余额</span>
+              <strong>0</strong>
+            </div>
+            <div class="wallet__metric">
+              <span>本集消耗</span>
+              <strong>2</strong>
+            </div>
+            <button class="btn btn--primary btn--sm">充值</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.summary · 摘要块</h2>
+        </div>
+        <div class="preview" style="max-width:380px">
+          <p class="summary">
+            在赛博朋克风格的新东京，机修师林夏发现自己的右臂义肢在午夜会自动写下不属于她的代码——那是十年前死于实验室爆炸的姐姐留下的最后一段意识。
+          </p>
+          <p class="summary" style="font-family:var(--font-mono); font-size:0.74rem; line-height:1.7">
+            S1–S3 · 铺垫 ░░░░░<br />
+            S4–S6 · 钩子 ▓▓▓▓░<br />
+            S7–S9 · 反转 ▓▓▓▓▓
+          </p>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">.role-chip · 角色快捷条</h2>
+        </div>
+        <div class="preview" style="max-width:380px">
+          <div class="role-chip">
+            <span class="role-chip__ava">林</span>
+            <div class="role-chip__body">
+              <div class="role-chip__name">林夏 <span>主角</span></div>
+              <div class="role-chip__desc">沉默观察、外冷内热的女机修师；右臂为机械义肢。</div>
+            </div>
+          </div>
+          <div class="role-chip">
+            <span class="role-chip__ava role-chip__ava--alt">玥</span>
+            <div class="role-chip__body">
+              <div class="role-chip__name">林玥 <span>配角</span></div>
+              <div class="role-chip__desc">温柔睿智的科研人员，姐姐；意识碎片以白衣形象出现。</div>
+            </div>
+          </div>
+          <div class="role-chip">
+            <span class="role-chip__ava role-chip__ava--ink">凯</span>
+            <div class="role-chip__body">
+              <div class="role-chip__name">赵凯 <span>反派</span></div>
+              <div class="role-chip__desc">心狠手辣，掩盖非法意识转移实验真相的科技公司高管。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / components · inspector</p>
+    </main>
+  </body>
+</html>

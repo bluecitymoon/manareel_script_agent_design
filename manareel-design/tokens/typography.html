@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tokens · 字体 / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="./colors.html" class="is-active">Tokens</a>
+        <a href="../components/buttons.html">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Tokens · Typography</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">字体 / <em>Type</em></h1>
+        <p class="docs-hero__sub" style="margin:0">
+          Quicksand 担当 UI 与正文，JetBrains Mono 用于元数据/编号/源码。中文回退 PingFang SC。
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">字族 / Family</h2>
+        </div>
+        <div class="preview">
+          <div class="preview__row" style="gap:1rem">
+            <div style="flex:1; min-width:240px">
+              <div style="font-family:var(--font-sans); font-size:1.6rem; color:var(--text); line-height:1.2">Quicksand · 中文一段示例</div>
+              <div class="preview__caption">--font-sans · UI / 正文</div>
+            </div>
+            <div style="flex:1; min-width:240px">
+              <div style="font-family:var(--font-mono); font-size:1.4rem; color:var(--text); line-height:1.2">JetBrains_Mono · 12:00 · S04</div>
+              <div class="preview__caption">--font-mono · 元数据 / 数字</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">字阶 / Scale</h2>
+          <span class="docs-section__hint">参考自三屏的常用尺寸</span>
+        </div>
+        <div class="preview" style="gap:1.2rem">
+          <div>
+            <div style="font-size:clamp(2.4rem,5vw,3.8rem); font-weight:500; color:var(--text); line-height:1.05; letter-spacing:-0.005em">
+              Hi, I'm <em style="font-style:normal; font-weight:700; color:var(--cyan-50); text-shadow:var(--neon-text-glow)">ManaReel</em>.
+            </div>
+            <div class="preview__caption">Hero · clamp(2.4rem, 5vw, 3.8rem) / 500 / -0.005em</div>
+          </div>
+          <div>
+            <div style="font-size:1.5rem; font-weight:600; color:var(--text)">这是 ManaReel 给出的<em style="font-style:normal; font-weight:700; color:var(--cyan-50); text-shadow:var(--neon-text-glow)">一稿</em>，你来定型。</div>
+            <div class="preview__caption">Wcard Title · 1.5rem / 600</div>
+          </div>
+          <div>
+            <div style="font-size:1.35rem; font-weight:600; color:var(--text)">我的项目</div>
+            <div class="preview__caption">Section Title · 1.35rem / 600</div>
+          </div>
+          <div>
+            <div style="font-size:1.05rem; font-weight:600; color:var(--text)">林夏 <em style="font-family:var(--font-mono); font-style:normal; font-size:0.66rem; color:var(--text-faint); margin-left:0.5rem; letter-spacing:0.06em; text-transform:uppercase; background:rgba(255,255,255,0.06); border:1px solid var(--border); padding:0.1rem 0.45rem; border-radius:var(--r-pill)">主角</em></div>
+            <div class="preview__caption">Card Title · 1.05rem / 600 + meta tag</div>
+          </div>
+          <div>
+            <div style="font-size:0.95rem; font-weight:500; color:var(--text-soft)">说说这是个什么故事——一句话也好，半段也行。</div>
+            <div class="preview__caption">Body / Composer · 0.95rem / 500 / 1.6</div>
+          </div>
+          <div>
+            <div style="font-size:0.86rem; color:var(--text-soft)">已生成 9 个分镜节点，请在右侧画布查看。</div>
+            <div class="preview__caption">Bubble · 0.86rem / 1.55</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.22em; color:var(--text-faint)">A studio for short-drama makers</div>
+            <div class="preview__caption">Eyebrow · mono 0.72rem / 0.22em / uppercase</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--cyan-bright); letter-spacing:0.08em; text-transform:uppercase">S1 · 0:00 — 0:08</div>
+            <div class="preview__caption">Mono Meta · 0.66–0.7rem / 0.08em / uppercase</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">字重 / Weights</h2>
+        </div>
+        <div class="preview">
+          <div style="font-family:var(--font-sans); font-size:1.4rem; color:var(--text); line-height:1.4">
+            <div style="font-weight:300">300 · ManaReel 漫剧工作台</div>
+            <div style="font-weight:400">400 · ManaReel 漫剧工作台</div>
+            <div style="font-weight:500">500 · ManaReel 漫剧工作台</div>
+            <div style="font-weight:600">600 · ManaReel 漫剧工作台</div>
+            <div style="font-weight:700">700 · ManaReel 漫剧工作台</div>
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / tokens · typography</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaReel · 角色设定</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <style>
+      /* ──────────────────────────────────────────────────────────
+         Project bar — 与 base-settings / outline-script 对齐
+         ────────────────────────────────────────────────────────── */
+      .project-bar {
+        height: 56px;
+        display: flex; align-items: center;
+        padding: 0 1.4rem; gap: 1.2rem;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-faint);
+        position: sticky; top: 0; z-index: 30;
+      }
+      .project-bar__back {
+        background: transparent; border: 0;
+        color: var(--text-muted);
+        cursor: pointer; padding: 0.4rem;
+        display: inline-flex; align-items: center;
+        border-radius: var(--r-sm);
+      }
+      .project-bar__back:hover { color: var(--text); background: var(--surface-soft); }
+      .project-bar__title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .project-bar__title em {
+        font-family: var(--font-mono);
+        font-style: normal; font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.06em; margin-left: 0.4rem;
+      }
+      .project-bar__save {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        font-family: var(--font-mono); font-size: 0.72rem;
+        color: var(--success); letter-spacing: 0.05em;
+      }
+      .project-bar__save::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 50%; background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+      }
+      .project-bar__steps {
+        flex: 1;
+        display: flex; justify-content: center; gap: 0.4rem;
+      }
+      .project-step {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: var(--r-pill);
+        font-size: 0.84rem; font-weight: 500;
+        color: var(--text-muted);
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer; transition: all 0.15s;
+      }
+      .project-step:hover { color: var(--text); background: var(--surface-soft); }
+      .project-step.is-active {
+        color: var(--text);
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+      }
+      .project-step__dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--text-faint);
+      }
+      .project-step.is-active .project-step__dot {
+        background: var(--cyan-bright);
+        box-shadow: 0 0 8px var(--cyan-bright);
+      }
+      .project-step.is-done .project-step__dot { background: var(--success); }
+      .project-bar__open {
+        appearance: none;
+        font-family: var(--font-sans);
+        font-weight: 500; font-size: 0.84rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        padding: 0.42rem 0.9rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .project-bar__open:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.10);
+      }
+      .project-bar__progress {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.05em;
+        text-align: right; line-height: 1.3;
+      }
+      .project-bar__progress strong {
+        color: var(--cyan-bright); font-weight: 600;
+      }
+
+      /* ──────────────────────────────────────────────────────────
+         双栏布局：左 chat / 右 角色设定
+         ────────────────────────────────────────────────────────── */
+      .stage {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        height: calc(100vh - 56px);
+        min-height: 640px;
+      }
+
+      /* 左：编剧助手（与其他页一致） */
+      .agent {
+        display: flex; flex-direction: column;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-faint);
+        min-height: 0;
+      }
+      .agent__head {
+        padding: 0.95rem 1.1rem 0.85rem;
+        border-bottom: 1px solid var(--border-faint);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .agent__head-title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .agent__head-title svg { color: var(--cyan-bright); filter: drop-shadow(0 0 6px var(--cyan-bright)); }
+      .agent__balance {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.06em;
+      }
+      .agent__balance strong { color: var(--cyan-bright); font-weight: 600; }
+      .agent__list {
+        flex: 1; min-height: 0; overflow-y: auto;
+        padding: 1.1rem 1.05rem;
+        display: flex; flex-direction: column; gap: 0.95rem;
+      }
+      .agent__list::-webkit-scrollbar { width: 8px; }
+      .agent__list::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+      .empty-warn {
+        background: rgba(251, 146, 60, 0.06);
+        border: 1px solid rgba(251, 146, 60, 0.3);
+        border-radius: var(--r-md);
+        padding: 0.95rem 1rem 1rem;
+      }
+      .empty-warn__title {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-weight: 600; font-size: 0.92rem;
+        color: #fdba74; margin: 0 0 0.3rem;
+      }
+      .empty-warn__sub {
+        font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.85rem;
+      }
+      .empty-warn__cta {
+        appearance: none; width: 100%;
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        color: #fff; font-family: var(--font-sans);
+        font-weight: 600; font-size: 0.85rem;
+        border: 0; padding: 0.55rem 1rem;
+        border-radius: var(--r-pill); cursor: pointer;
+        box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+      }
+      .agent__add { align-self: flex-end; }
+      .agent__composer {
+        flex-shrink: 0;
+        padding: 0.7rem 1.05rem 1rem;
+        border-top: 1px solid var(--border-faint);
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* ──────────────────────────────────────────────────────────
+         右：角色设定
+         ────────────────────────────────────────────────────────── */
+      .roster {
+        overflow-y: auto;
+        padding: 1.4rem 1.6rem 3rem;
+      }
+      .roster::-webkit-scrollbar { width: 8px; }
+      .roster::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+
+      .roster__bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; margin-bottom: 1.4rem;
+      }
+      .roster__title {
+        font-weight: 600; font-size: 1.25rem;
+        color: var(--text); margin: 0;
+      }
+      .roster__title::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        background: var(--cyan-bright);
+        border-radius: 50%;
+        margin-right: 0.55rem;
+        vertical-align: middle;
+        box-shadow: 0 0 10px var(--cyan-bright);
+      }
+      .roster__count {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint);
+        letter-spacing: 0.06em;
+        margin-left: 0.5rem;
+      }
+      .roster__actions {
+        display: inline-flex; flex-wrap: wrap; gap: 0.45rem;
+      }
+      .tool-btn {
+        appearance: none;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 0.8rem; font-weight: 500;
+        padding: 0.4rem 0.85rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .tool-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .tool-btn--primary {
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.45);
+        color: var(--cyan-50);
+      }
+      .tool-btn--primary:hover {
+        background: rgba(6, 182, 212, 0.3);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.3);
+      }
+      .tool-btn svg { width: 14px; height: 14px; }
+
+      /* 角色卡 grid */
+      .roles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 1rem;
+      }
+
+      .role-card {
+        position: relative;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        overflow: hidden;
+        transition: all 0.18s;
+        display: flex; flex-direction: column;
+      }
+      .role-card:hover {
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: var(--shadow-cyan);
+      }
+      .role-card[data-role="主角"] {
+        box-shadow:
+          inset 4px 0 0 0 var(--cyan-bright),
+          0 0 0 1px var(--border);
+      }
+      .role-card[data-role="反派"] {
+        box-shadow:
+          inset 4px 0 0 0 #f43f5e,
+          0 0 0 1px var(--border);
+      }
+      .role-card[data-role="配角"] {
+        box-shadow:
+          inset 4px 0 0 0 #a78bfa,
+          0 0 0 1px var(--border);
+      }
+
+      /* 顶部肖像区 */
+      .role-card__portrait {
+        position: relative;
+        aspect-ratio: 4 / 1.1;
+        background: linear-gradient(135deg, #0a0a0a, #161618);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .role-card__portrait--empty {
+        flex-direction: column;
+        gap: 0.35rem;
+        color: var(--text-faint);
+      }
+      .role-card__portrait--empty svg {
+        width: 36px; height: 36px;
+      }
+      .role-card__portrait--empty span {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+      }
+
+      .portrait-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        width: 100%; height: 100%;
+        gap: 1px;
+        background: var(--border);
+      }
+      .portrait-strip__cell {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a1a1f, #0a0a0a);
+        display: flex; align-items: flex-end; justify-content: center;
+        padding-bottom: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      }
+      .portrait-strip__cell::before {
+        content: '';
+        position: absolute; inset: 0;
+      }
+
+      /* 各角色封面色板（替代真实图片） */
+      .vibe--emperor .portrait-strip__cell::before { background:
+        radial-gradient(circle at 50% 30%, rgba(245,158,11,0.4), transparent 60%),
+        radial-gradient(circle at 50% 70%, rgba(192,38,211,0.3), transparent 60%); }
+      .vibe--emperor .portrait-strip__cell:nth-child(2)::before {
+        background: radial-gradient(circle at 50% 50%, rgba(192,38,211,0.5), transparent 60%); }
+      .vibe--emperor .portrait-strip__cell:nth-child(3)::before {
+        background: radial-gradient(circle at 50% 40%, rgba(245,158,11,0.5), transparent 60%); }
+      .vibe--emperor .portrait-strip__cell:nth-child(4)::before {
+        background: radial-gradient(circle at 50% 60%, rgba(120,113,108,0.4), transparent 60%); }
+
+      .vibe--lead .portrait-strip__cell::before { background:
+        radial-gradient(circle at 50% 40%, rgba(34,211,238,0.45), transparent 60%); }
+      .vibe--lead .portrait-strip__cell:nth-child(2)::before {
+        background: radial-gradient(circle at 50% 60%, rgba(6,182,212,0.5), transparent 60%); }
+      .vibe--lead .portrait-strip__cell:nth-child(3)::before {
+        background: radial-gradient(circle at 50% 30%, rgba(34,211,238,0.5), transparent 60%); }
+      .vibe--lead .portrait-strip__cell:nth-child(4)::before {
+        background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.45), transparent 60%); }
+
+      .vibe--villain .portrait-strip__cell::before {
+        background: radial-gradient(circle at 50% 40%, rgba(244,63,94,0.45), transparent 60%); }
+      .vibe--villain .portrait-strip__cell:nth-child(2)::before {
+        background: radial-gradient(circle at 50% 60%, rgba(217,70,239,0.4), transparent 60%); }
+      .vibe--villain .portrait-strip__cell:nth-child(3)::before {
+        background: radial-gradient(circle at 50% 30%, rgba(190,18,60,0.5), transparent 60%); }
+      .vibe--villain .portrait-strip__cell:nth-child(4)::before {
+        background: radial-gradient(circle at 50% 50%, rgba(120,113,108,0.45), transparent 60%); }
+
+      .vibe--general .portrait-strip__cell::before {
+        background: radial-gradient(circle at 50% 50%, rgba(120,113,108,0.5), transparent 60%); }
+      .vibe--general .portrait-strip__cell:nth-child(2)::before {
+        background: radial-gradient(circle at 50% 40%, rgba(245,158,11,0.4), transparent 60%); }
+      .vibe--general .portrait-strip__cell:nth-child(3)::before {
+        background: radial-gradient(circle at 50% 60%, rgba(99,102,241,0.4), transparent 60%); }
+      .vibe--general .portrait-strip__cell:nth-child(4)::before {
+        background: radial-gradient(circle at 50% 50%, rgba(120,113,108,0.5), transparent 60%); }
+
+      /* 顶部动作按钮行 */
+      .role-card__actions {
+        padding: 0.8rem 0.95rem 0.85rem;
+        display: flex; flex-wrap: wrap;
+        gap: 0.4rem;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid var(--border-faint);
+      }
+      .mini-btn {
+        appearance: none;
+        display: inline-flex; align-items: center; gap: 0.32rem;
+        font-family: var(--font-sans);
+        font-size: 0.76rem; font-weight: 500;
+        padding: 0.32rem 0.7rem;
+        border-radius: var(--r-pill);
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border);
+        color: var(--text-soft);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .mini-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .mini-btn--primary {
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+      }
+      .mini-btn--primary:hover {
+        box-shadow: 0 0 22px rgba(6, 182, 212, 0.6);
+      }
+      .mini-btn .cost {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        opacity: 0.85;
+      }
+      .mini-btn svg { width: 12px; height: 12px; }
+
+      /* 造型 tab 行 */
+      .variant-row {
+        padding: 0.7rem 0.95rem 0.6rem;
+        display: flex; align-items: center; gap: 0.4rem;
+        border-bottom: 1px solid var(--border-faint);
+        flex-wrap: wrap;
+      }
+      .variant-tab {
+        appearance: none;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 0.78rem; font-weight: 500;
+        padding: 0.32rem 0.75rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .variant-tab.is-active {
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.45);
+        color: var(--cyan-50);
+      }
+      .variant-tab svg { width: 12px; height: 12px; opacity: 0.8; }
+      .variant-add {
+        appearance: none;
+        background: transparent;
+        border: 1px dashed rgba(34, 211, 238, 0.35);
+        color: var(--cyan-bright);
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .variant-add:hover {
+        background: var(--cyan-tint);
+        border-color: var(--cyan-bright);
+      }
+
+      /* Variant thumbnails */
+      .variant-thumbs {
+        display: flex; gap: 0.3rem;
+        padding: 0.55rem 0.95rem 0.6rem;
+        border-bottom: 1px solid var(--border-faint);
+      }
+      .variant-thumb {
+        width: 36px; height: 36px;
+        border-radius: var(--r-sm);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        cursor: pointer;
+        background: linear-gradient(135deg, #1a1a1f, #0a0a0a);
+        transition: all 0.15s;
+        position: relative;
+      }
+      .variant-thumb::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 40%, rgba(120,113,108,0.4), transparent 60%);
+      }
+      .variant-thumb.is-active {
+        border-color: var(--cyan-bright);
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
+      }
+      .variant-thumb:hover {
+        border-color: var(--border-strong);
+      }
+
+      /* 角色信息正文 */
+      .role-card__body {
+        padding: 1rem 1.15rem 1.1rem;
+        flex: 1;
+      }
+      .role-card__name {
+        font-size: 1.05rem; font-weight: 700;
+        color: var(--text);
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        margin: 0 0 0.85rem;
+      }
+      .role-tag {
+        display: inline-flex; align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.18rem 0.55rem;
+        border-radius: var(--r-pill);
+      }
+      .role-tag--lead {
+        color: var(--cyan-bright);
+        background: var(--cyan-tint);
+        border: 1px solid rgba(34, 211, 238, 0.4);
+      }
+      .role-tag--side {
+        color: #c4b5fd;
+        background: rgba(167, 139, 250, 0.14);
+        border: 1px solid rgba(167, 139, 250, 0.4);
+      }
+      .role-tag--villain {
+        color: #fda4af;
+        background: rgba(244, 63, 94, 0.14);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+      }
+
+      .role-section { margin-bottom: 0.85rem; }
+      .role-section:last-child { margin-bottom: 0; }
+      .role-section__label {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-faint);
+        margin: 0 0 0.5rem;
+      }
+      .role-section__body {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--text-soft);
+        line-height: 1.7;
+      }
+      .role-section__body--empty {
+        color: var(--text-faint);
+        font-style: italic;
+      }
+      .role-section__body span {
+        color: var(--text-faint);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        margin-right: 0.3rem;
+      }
+      .role-section__body strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .trait-chips {
+        display: flex; flex-wrap: wrap; gap: 0.4rem;
+      }
+      .trait-chip {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        padding: 0.3rem 0.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        color: var(--text-soft);
+        border-radius: var(--r-pill);
+      }
+      .trait-chip--empty {
+        color: var(--text-faint);
+        border-style: dashed;
+        font-style: italic;
+      }
+
+      /* 新角色 placeholder card */
+      .role-card--new .role-card__portrait {
+        aspect-ratio: 4 / 2.6;
+      }
+
+      @media (max-width: 1280px) {
+        .roles-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 800px) {
+        .stage { grid-template-columns: 1fr; }
+        .agent { display: none; }
+      }
+
+      .docs-back {
+        position: fixed; top: 0.9rem; right: 1rem; z-index: 60;
+        font-family: var(--font-mono); font-size: 0.7rem;
+        color: var(--text-faint);
+        background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        padding: 0.32rem 0.85rem; border-radius: var(--r-pill);
+        text-decoration: none; letter-spacing: 0.05em;
+      }
+      .docs-back:hover { color: var(--cyan-bright); border-color: var(--border-strong); }
+    </style>
+  </head>
+  <body>
+    <a class="docs-back" href="../index.html">← Design System</a>
+
+    <header class="project-bar">
+      <button class="project-bar__back" aria-label="返回">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <div class="project-bar__title">
+        霓虹残码：义肢里的姐姐
+        <em>· proj_kqvbt</em>
+      </div>
+      <span class="project-bar__save">已保存</span>
+
+      <div class="project-bar__steps" role="tablist">
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>基础设定</button>
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>大纲与剧本</button>
+        <button class="project-step is-active" role="tab"><span class="project-step__dot"></span>角色</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>场景</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>道具</button>
+      </div>
+
+      <button class="project-bar__open">打开项目画板</button>
+      <div class="project-bar__progress">
+        筹备 <strong>4 / 5</strong><br />
+        还差: 场景
+      </div>
+    </header>
+
+    <div class="stage">
+      <!-- 左：编剧助手 -->
+      <aside class="agent" aria-label="agent">
+        <div class="agent__head">
+          <div class="agent__head-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+            AI 编剧助手
+          </div>
+          <span class="agent__balance">余额 <strong>0</strong></span>
+        </div>
+
+        <div class="agent__list">
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div>
+              <div class="msg__bubble">
+                <strong>角色资料齐了。</strong>已根据剧本提取出 17 位人物，外貌与性格全部填好——你可以挨个生成形象，或者直接 <em style="font-style:normal; color:var(--cyan-bright); font-weight:600">批量生成形象</em> 一次性出图。
+              </div>
+              <div class="msg__meta"><strong>ManaReel</strong>11:58</div>
+            </div>
+          </div>
+
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div class="msg__bubble">
+              要更换某个角色的演员肖像？
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem">
+                <button class="chip-btn">从虚拟演员肖像库挑</button>
+                <button class="chip-btn">本地上传参考图</button>
+                <button class="chip-btn">从画板导入</button>
+                <button class="chip-btn">自由文字创作</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-warn">
+            <p class="empty-warn__title">⚠ 积分不足，Agent 已暂停创作</p>
+            <p class="empty-warn__sub">充值后将自动恢复刚才的创作任务</p>
+            <button class="empty-warn__cta">立即充值</button>
+          </div>
+
+          <button class="btn btn--ghost btn--sm agent__add">＋ 再增加一个角色</button>
+        </div>
+
+        <div class="agent__composer">
+          <div class="chat-input">
+            <textarea placeholder="积分不足，请先充值..."></textarea>
+            <div class="chat-input__bar">
+              <div class="chat-input__chips">
+                <button class="chip-btn">📎 附件</button>
+                <button class="chip-btn">⚙ 顶级编剧 ▾</button>
+              </div>
+              <button class="send-btn" aria-label="发送" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右：角色设定 -->
+      <main class="roster" aria-label="角色设定">
+        <div class="roster__bar">
+          <h2 class="roster__title">
+            角色设定
+            <span class="roster__count">17 个角色 · 6 个已有形象</span>
+          </h2>
+          <div class="roster__actions">
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              导出角色
+            </button>
+            <button class="tool-btn tool-btn--primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              批量生成形象
+            </button>
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              添加角色
+            </button>
+          </div>
+        </div>
+
+        <div class="roles-grid">
+
+          <!-- 嬴昭（男主） -->
+          <article class="role-card" data-role="主角">
+            <div class="role-card__portrait">
+              <div class="portrait-strip vibe--lead">
+                <span class="portrait-strip__cell">嬴昭 · 正面</span>
+                <span class="portrait-strip__cell">练功袍</span>
+                <span class="portrait-strip__cell">长发</span>
+                <span class="portrait-strip__cell">背杀</span>
+              </div>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                本地上传
+              </button>
+              <button class="mini-btn">✎ 自由创作</button>
+              <button class="mini-btn">画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                嬴昭 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="variant-thumbs">
+              <span class="variant-thumb is-active"></span>
+              <span class="variant-thumb"></span>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">嬴昭 <span class="role-tag role-tag--lead">男主</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body">
+                  <span>身高</span>182cm　<span>头身比</span>8 头身　<span>人种</span>东亚<br>
+                  <strong>体型</strong>　魁梧肌肉质感、单手可拳石磨、一掌可碎巨石<br>
+                  <strong>发型</strong>　黑色长发、战时被风吹散披于肩后<br>
+                  <strong>面部特征</strong>　棱角分明、剑眉、双目深邃、瞳孔擦变时泛出金/黑色异光<br>
+                  <strong>服饰与道具</strong>　深灰色粗布练功袍（寒酸院内），出行时黑色斗篷猎猎作响、腰悬长剑、战后深身血迹染面
+                </p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip">隐忍克制但锋芒内敛</span>
+                  <span class="trait-chip">穿越者视角冷静决绝</span>
+                  <span class="trait-chip">对母亲温柔孝顺</span>
+                  <span class="trait-chip">对扶苏情义深重</span>
+                  <span class="trait-chip">爆发时霸气慑人</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 秦始皇 -->
+          <article class="role-card" data-role="配角">
+            <div class="role-card__portrait">
+              <div class="portrait-strip vibe--emperor">
+                <span class="portrait-strip__cell">秦始皇</span>
+                <span class="portrait-strip__cell">朝服</span>
+                <span class="portrait-strip__cell">侧身</span>
+                <span class="portrait-strip__cell">背影</span>
+              </div>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                秦始皇 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="variant-thumbs">
+              <span class="variant-thumb is-active"></span>
+              <span class="variant-thumb"></span>
+              <span class="variant-thumb"></span>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">秦始皇 <span class="role-tag role-tag--side">配角</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body">
+                  <span>身高</span>178cm　<span>头身比</span>8 头身　<span>人种</span>东亚<br>
+                  <strong>体型</strong>　威严端正、帝王气度<br>
+                  <strong>发型</strong>　黑色长发束于通天冠之中、金玉冠饰<br>
+                  <strong>面部特征</strong>　方正脸、浓眉、目光锐利如鹰、晚年面有病容<br>
+                  <strong>服饰与道具</strong>　黑色龙纹外袍、玉带束腰、龙椅之上俯视群臣；临终时龙袍垂落、口涌鲜血、气若游丝
+                </p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip">君临天下的绝对威压</span>
+                  <span class="trait-chip">轻蔑庶子毫不掩饰</span>
+                  <span class="trait-chip">晚年体衰却执意东巡</span>
+                  <span class="trait-chip">遗命被篡无力回天</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 赵高（反派） -->
+          <article class="role-card" data-role="反派">
+            <div class="role-card__portrait">
+              <div class="portrait-strip vibe--villain">
+                <span class="portrait-strip__cell">赵高</span>
+                <span class="portrait-strip__cell">官服</span>
+                <span class="portrait-strip__cell">阴鸷</span>
+                <span class="portrait-strip__cell">背影</span>
+              </div>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                赵高 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="variant-thumbs">
+              <span class="variant-thumb is-active"></span>
+              <span class="variant-thumb"></span>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">赵高 <span class="role-tag role-tag--villain">反派</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body">
+                  <span>身高</span>170cm　<span>头身比</span>7 头身　<span>人种</span>东亚<br>
+                  <strong>体型</strong>　偏瘦阴柔、宦官体态、举止阴鸷<br>
+                  <strong>发型</strong>　黑色长发梳得一丝不苟、宦官发箍<br>
+                  <strong>面部特征</strong>　尖削脸、嘴角习惯性上扬带玩昧笑意、眼神阴鸷如鬼<br>
+                  <strong>服饰与道具</strong>　黑色官官官服、宽袖内暗藏帛书与玉玺、靴底踩积水时发出刺耳回响
+                </p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip">阴险虚伪见风便舵</span>
+                  <span class="trait-chip">忘恩负义慈待仇报</span>
+                  <span class="trait-chip">句句诛心以把柄制人</span>
+                  <span class="trait-chip">器张自信却藏于阴柔之下</span>
+                  <span class="trait-chip">对谁玄境强者仍有忌惮</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 蒙恬（配角） -->
+          <article class="role-card" data-role="配角">
+            <div class="role-card__portrait">
+              <div class="portrait-strip vibe--general">
+                <span class="portrait-strip__cell">蒙恬</span>
+                <span class="portrait-strip__cell">铠甲</span>
+                <span class="portrait-strip__cell">按剑</span>
+                <span class="portrait-strip__cell">背阵</span>
+              </div>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                蒙恬 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="variant-thumbs">
+              <span class="variant-thumb is-active"></span>
+              <span class="variant-thumb"></span>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">蒙恬 <span class="role-tag role-tag--side">配角</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body">
+                  <span>身高</span>185cm　<span>头身比</span>8 头身　<span>人种</span>东亚<br>
+                  <strong>体型</strong>　魁梧壮硕、大将军气魄、常年驻守北地<br>
+                  <strong>发型</strong>　黑色长发束于将领头盔/发冠之中<br>
+                  <strong>面部特征</strong>　方脸、浓眉、目光冷峻审视、震骇时瞳孔微缩<br>
+                  <strong>服饰与道具</strong>　北地将领玄色铠甲、按剑而立、手在颤抖时仍死死握住剑柄
+                </p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip">治军严苛轻视蛮力武夫</span>
+                  <span class="trait-chip">对君命绝对服从</span>
+                  <span class="trait-chip">从轻视转为震慑</span>
+                  <span class="trait-chip">手在发颤却誓死护主</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 蒙毅（配角） -->
+          <article class="role-card" data-role="配角">
+            <div class="role-card__portrait">
+              <div class="portrait-strip vibe--general">
+                <span class="portrait-strip__cell">蒙毅</span>
+                <span class="portrait-strip__cell">铠甲</span>
+                <span class="portrait-strip__cell">佩刀</span>
+                <span class="portrait-strip__cell">跪地</span>
+              </div>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                蒙毅 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="variant-thumbs">
+              <span class="variant-thumb is-active"></span>
+              <span class="variant-thumb"></span>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">蒙毅 <span class="role-tag role-tag--side">配角</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body">
+                  <span>身高</span>180cm　<span>头身比</span>8 头身　<span>人种</span>东亚<br>
+                  <strong>体型</strong>　匀称健壮、将领气质比蒙恬灵动<br>
+                  <strong>发型</strong>　黑色长发束于武将发冠<br>
+                  <strong>面部特征</strong>　国字脸、眉目刚毅、虎目含泪时笑气尽显<br>
+                  <strong>服饰与道具</strong>　北地武将玄色铠甲、腰间佩刀、单膝跪地时拳头捶地
+                </p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip">直率爽朗拍掌赞赏</span>
+                  <span class="trait-chip">忠义深重对扶苏情深</span>
+                  <span class="trait-chip">最先倒戈追随嬴昭</span>
+                  <span class="trait-chip">虎目含泪握拳的硬汉柔情</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 赵合（反派） -->
+          <article class="role-card" data-role="反派">
+            <div class="role-card__portrait">
+              <div class="portrait-strip vibe--villain">
+                <span class="portrait-strip__cell">赵合</span>
+                <span class="portrait-strip__cell">铠甲</span>
+                <span class="portrait-strip__cell">佩刀</span>
+                <span class="portrait-strip__cell">背阵</span>
+              </div>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                赵合 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="variant-thumbs">
+              <span class="variant-thumb is-active"></span>
+              <span class="variant-thumb"></span>
+              <span class="variant-thumb"></span>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">赵合 <span class="role-tag role-tag--villain">反派</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body">
+                  <span>身高</span>183cm　<span>头身比</span>7.5 头身　<span>人种</span>东亚<br>
+                  <strong>体型</strong>　壮硕魁梧、宗师境武人、行步如风<br>
+                  <strong>发型</strong>　黑色乱发披散、束以红绸<br>
+                  <strong>面部特征</strong>　粗犷脸型、虬髯横生、眼神阴狠<br>
+                  <strong>服饰与道具</strong>　大秦龙骑玄甲、长刀负背、领禁军围杀嬴昭
+                </p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip">骄横自负仗兄之势</span>
+                  <span class="trait-chip">轻视嬴昭出身</span>
+                  <span class="trait-chip">宗师境压境而来</span>
+                  <span class="trait-chip">死前才意识到差距</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 占位：新增角色 -->
+          <article class="role-card role-card--new" data-role="配角">
+            <div class="role-card__portrait role-card__portrait--empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+              <span>尚未生成形象</span>
+            </div>
+            <div class="role-card__actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                生成形象<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">从画板导入</button>
+              <button class="mini-btn">虚拟演员肖像库</button>
+            </div>
+            <div class="variant-row">
+              <button class="variant-tab is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+                新角色 · 默认造型
+              </button>
+              <button class="variant-add">＋ 新增造型</button>
+            </div>
+            <div class="role-card__body">
+              <h3 class="role-card__name">新角色 <span class="role-tag role-tag--side">配角</span></h3>
+              <div class="role-section">
+                <p class="role-section__label">外貌描述</p>
+                <p class="role-section__body role-section__body--empty">点击添加外貌描述</p>
+              </div>
+              <div class="role-section">
+                <p class="role-section__label">性格</p>
+                <div class="trait-chips">
+                  <span class="trait-chip trait-chip--empty">点击添加性格标签</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('textarea').forEach((t) => {
+        t.addEventListener('input', () => {
+          t.style.height = 'auto';
+          t.style.height = t.scrollHeight + 'px';
+        });
+      });
+      // variant thumb pick
+      document.querySelectorAll('.variant-thumbs').forEach((row) => {
+        row.querySelectorAll('.variant-thumb').forEach((t) => {
+          t.addEventListener('click', () => {
+            row.querySelectorAll('.variant-thumb').forEach((x) => x.classList.remove('is-active'));
+            t.classList.add('is-active');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

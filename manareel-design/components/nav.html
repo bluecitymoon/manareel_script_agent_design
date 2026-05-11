@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navigation / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="../tokens/colors.html">Tokens</a>
+        <a href="./buttons.html" class="is-active">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Components · Navigation</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">导航 / <em>Appbar · Stepper · Rail</em></h1>
+        <p class="docs-hero__sub" style="margin:0">三种导航形态：横向 appbar · 居中 stepper · 左侧 rail。</p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">Appbar / 顶栏</h2>
+          <span class="docs-section__hint">brand mark · 中部 nav · 右侧动作</span>
+        </div>
+        <div class="preview" style="padding:0; overflow:hidden">
+          <header class="appbar" style="position:static">
+            <div class="appbar__brand">
+              <span class="appbar__brand-mark">M</span>
+              ManaReel
+            </div>
+            <nav class="appbar__nav">
+              <a href="#" class="is-active">首页</a>
+              <a href="#">项目</a>
+              <a href="#">创意 Show</a>
+              <a href="#">资源库</a>
+            </nav>
+            <div class="appbar__right">
+              <button class="btn btn--ghost btn--sm">余额 0 · 充值</button>
+              <div class="avatar">D</div>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">Stepper / 步骤条</h2>
+          <span class="docs-section__hint">is-done · is-active</span>
+        </div>
+        <div class="preview" style="align-items:center">
+          <div class="stepper" style="margin:0">
+            <span class="stepper__item is-done">
+              <span class="stepper__num">1</span>
+              输入源稿
+            </span>
+            <span class="stepper__line"></span>
+            <span class="stepper__item is-active">
+              <span class="stepper__num">2</span>
+              生成与核对
+            </span>
+            <span class="stepper__line"></span>
+            <span class="stepper__item">
+              <span class="stepper__num">3</span>
+              进入编辑
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">Rail / 左侧工具轨</h2>
+          <span class="docs-section__hint">56px 宽 · 38px 按钮 · is-active 高亮</span>
+        </div>
+        <div class="preview" style="padding:0; overflow:hidden">
+          <aside style="width:56px; padding:1rem 0; gap:0.4rem; display:flex; flex-direction:column; align-items:center; background:rgba(0,0,0,0.4); backdrop-filter:blur(16px); border-right:1px solid var(--border-faint); border-radius:var(--r-md) 0 0 var(--r-md)">
+            <button class="rail-btn is-active" title="项目">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 8v12h14V8"/></svg>
+            </button>
+            <button class="rail-btn" title="分镜">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button class="rail-btn" title="角色">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+            </button>
+            <button class="rail-btn" title="资源">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12 3 12"/><path d="M21 6 3 6"/><path d="M21 18 3 18"/></svg>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">Promo strip / 营销条</h2>
+        </div>
+        <div class="preview" style="padding:0; overflow:hidden">
+          <div class="promo-strip">
+            🚀 限时疯抢 <em>5.31 日结束</em>｜<strong>Seedance 2.0</strong> 满血不排队！全场平价！会员 <strong>0元购</strong>！注册送 <strong>2000 点</strong>！🔥
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / components · navigation</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaReel · 场景设定</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <style>
+      /* Project bar — 与其它页对齐 */
+      .project-bar {
+        height: 56px;
+        display: flex; align-items: center;
+        padding: 0 1.4rem; gap: 1.2rem;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-faint);
+        position: sticky; top: 0; z-index: 30;
+      }
+      .project-bar__back {
+        background: transparent; border: 0;
+        color: var(--text-muted);
+        cursor: pointer; padding: 0.4rem;
+        display: inline-flex; align-items: center;
+        border-radius: var(--r-sm);
+      }
+      .project-bar__back:hover { color: var(--text); background: var(--surface-soft); }
+      .project-bar__title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .project-bar__title em {
+        font-family: var(--font-mono);
+        font-style: normal; font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.06em; margin-left: 0.4rem;
+      }
+      .project-bar__save {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        font-family: var(--font-mono); font-size: 0.72rem;
+        color: var(--success); letter-spacing: 0.05em;
+      }
+      .project-bar__save::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 50%; background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+      }
+      .project-bar__steps {
+        flex: 1;
+        display: flex; justify-content: center; gap: 0.4rem;
+      }
+      .project-step {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: var(--r-pill);
+        font-size: 0.84rem; font-weight: 500;
+        color: var(--text-muted);
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer; transition: all 0.15s;
+      }
+      .project-step:hover { color: var(--text); background: var(--surface-soft); }
+      .project-step.is-active {
+        color: var(--text);
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+      }
+      .project-step__dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--text-faint);
+      }
+      .project-step.is-active .project-step__dot {
+        background: var(--cyan-bright);
+        box-shadow: 0 0 8px var(--cyan-bright);
+      }
+      .project-step.is-done .project-step__dot { background: var(--success); }
+      .project-bar__open {
+        appearance: none;
+        font-family: var(--font-sans);
+        font-weight: 500; font-size: 0.84rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        padding: 0.42rem 0.9rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .project-bar__open:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.10);
+      }
+      .project-bar__progress {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.05em;
+        text-align: right; line-height: 1.3;
+      }
+      .project-bar__progress strong {
+        color: var(--cyan-bright); font-weight: 600;
+      }
+
+      /* 双栏 */
+      .stage {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        height: calc(100vh - 56px);
+        min-height: 640px;
+      }
+
+      /* 左：编剧助手 */
+      .agent {
+        display: flex; flex-direction: column;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-faint);
+        min-height: 0;
+      }
+      .agent__head {
+        padding: 0.95rem 1.1rem 0.85rem;
+        border-bottom: 1px solid var(--border-faint);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .agent__head-title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .agent__head-title svg { color: var(--cyan-bright); filter: drop-shadow(0 0 6px var(--cyan-bright)); }
+      .agent__balance {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.06em;
+      }
+      .agent__balance strong { color: var(--cyan-bright); font-weight: 600; }
+      .agent__list {
+        flex: 1; min-height: 0; overflow-y: auto;
+        padding: 1.1rem 1.05rem;
+        display: flex; flex-direction: column; gap: 0.95rem;
+      }
+      .agent__list::-webkit-scrollbar { width: 8px; }
+      .agent__list::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+      .empty-warn {
+        background: rgba(251, 146, 60, 0.06);
+        border: 1px solid rgba(251, 146, 60, 0.3);
+        border-radius: var(--r-md);
+        padding: 0.95rem 1rem 1rem;
+      }
+      .empty-warn__title {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-weight: 600; font-size: 0.92rem;
+        color: #fdba74; margin: 0 0 0.3rem;
+      }
+      .empty-warn__sub {
+        font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.85rem;
+      }
+      .empty-warn__cta {
+        appearance: none; width: 100%;
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        color: #fff; font-family: var(--font-sans);
+        font-weight: 600; font-size: 0.85rem;
+        border: 0; padding: 0.55rem 1rem;
+        border-radius: var(--r-pill); cursor: pointer;
+        box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+      }
+      .agent__add { align-self: flex-end; }
+      .agent__composer {
+        flex-shrink: 0;
+        padding: 0.7rem 1.05rem 1rem;
+        border-top: 1px solid var(--border-faint);
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* 右：场景设定 */
+      .scenes {
+        overflow-y: auto;
+        padding: 1.4rem 1.6rem 3rem;
+      }
+      .scenes::-webkit-scrollbar { width: 8px; }
+      .scenes::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+
+      .scenes__bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; margin-bottom: 1.4rem;
+      }
+      .scenes__title {
+        font-weight: 600; font-size: 1.25rem;
+        color: var(--text); margin: 0;
+      }
+      .scenes__title::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        background: var(--cyan-bright);
+        border-radius: 50%;
+        margin-right: 0.55rem;
+        vertical-align: middle;
+        box-shadow: 0 0 10px var(--cyan-bright);
+      }
+      .scenes__count {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint);
+        letter-spacing: 0.06em;
+        margin-left: 0.5rem;
+      }
+      .scenes__actions {
+        display: inline-flex; flex-wrap: wrap; gap: 0.45rem;
+      }
+      .tool-btn {
+        appearance: none;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 0.8rem; font-weight: 500;
+        padding: 0.4rem 0.85rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .tool-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .tool-btn--primary {
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.45);
+        color: var(--cyan-50);
+      }
+      .tool-btn svg { width: 14px; height: 14px; }
+
+      /* 场景卡 grid */
+      .scenes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+        gap: 1rem;
+      }
+      .scene-card {
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+        transition: all 0.18s;
+      }
+      .scene-card:hover {
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: var(--shadow-cyan);
+      }
+
+      /* Hero 区：四宫格预览 */
+      .scene-hero {
+        position: relative;
+        aspect-ratio: 16 / 7.5;
+        background: linear-gradient(135deg, #14181f, #050505);
+        overflow: hidden;
+      }
+      .scene-hero__title {
+        position: absolute;
+        top: 0.45rem; left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        padding: 0.22rem 0.7rem;
+        border-radius: var(--r-pill);
+        letter-spacing: 0.05em;
+      }
+      .scene-hero__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        width: 100%; height: 100%;
+        gap: 1px;
+        background: var(--border);
+      }
+      .scene-hero__cell {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a1a1f, #0a0a0a);
+      }
+      .scene-hero__cell::before {
+        content: '';
+        position: absolute; inset: 0;
+      }
+      .scene-hero--single .scene-hero__grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+      }
+
+      /* 不同场景的氛围调色板 */
+      .vibe--palace .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 30%, rgba(245,158,11,0.45), transparent 60%),
+        radial-gradient(circle at 50% 70%, rgba(120,113,108,0.4), transparent 60%); }
+      .vibe--palace .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 30%, rgba(190,18,60,0.5), transparent 60%); }
+      .vibe--palace .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 70%, rgba(245,158,11,0.5), transparent 60%); }
+      .vibe--palace .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(120,113,108,0.4), transparent 60%); }
+
+      .vibe--humble .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 50%, rgba(168,162,158,0.32), transparent 60%); }
+      .vibe--humble .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 30%, rgba(120,113,108,0.4), transparent 60%); }
+      .vibe--humble .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 70%, rgba(168,162,158,0.4), transparent 60%); }
+      .vibe--humble .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(217,119,6,0.3), transparent 60%); }
+
+      .vibe--shadow .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 30%, rgba(245,158,11,0.4), transparent 60%); }
+      .vibe--shadow .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 30%, rgba(120,113,108,0.3), transparent 60%); }
+      .vibe--shadow .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 70%, rgba(34,211,238,0.18), transparent 60%); }
+      .vibe--shadow .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(99,102,241,0.3), transparent 60%); }
+
+      .vibe--prison .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 50%, rgba(74,222,128,0.18), transparent 55%),
+        radial-gradient(circle at 30% 70%, rgba(120,113,108,0.32), transparent 60%); }
+      .vibe--prison .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(74,222,128,0.22), transparent 55%); }
+      .vibe--prison .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(120,113,108,0.4), transparent 60%); }
+      .vibe--prison .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(245,158,11,0.3), transparent 60%); }
+
+      .vibe--field .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 30%, rgba(252,211,77,0.4), transparent 60%); }
+      .vibe--field .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 70%, rgba(217,119,6,0.45), transparent 60%); }
+      .vibe--field .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 30%, rgba(248,113,113,0.4), transparent 60%); }
+      .vibe--field .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(252,211,77,0.32), transparent 60%); }
+
+      .vibe--altar .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 30%, rgba(208,212,241,0.18), transparent 60%),
+        radial-gradient(circle at 50% 70%, rgba(120,113,108,0.32), transparent 60%); }
+      .vibe--altar .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 30%, rgba(245,158,11,0.32), transparent 60%); }
+      .vibe--altar .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 70%, rgba(208,212,241,0.18), transparent 60%); }
+      .vibe--altar .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(120,113,108,0.32), transparent 60%); }
+
+      .vibe--court .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 40%, rgba(192,38,211,0.3), transparent 60%),
+        radial-gradient(circle at 50% 70%, rgba(245,158,11,0.32), transparent 60%); }
+      .vibe--court .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 30%, rgba(190,18,60,0.4), transparent 60%); }
+      .vibe--court .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 70%, rgba(192,38,211,0.32), transparent 60%); }
+      .vibe--court .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(245,158,11,0.32), transparent 60%); }
+
+      .vibe--manor .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 30%, rgba(245,158,11,0.4), transparent 60%); }
+      .vibe--manor .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 30%, rgba(120,113,108,0.32), transparent 60%); }
+      .vibe--manor .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 70%, rgba(168,162,158,0.32), transparent 60%); }
+      .vibe--manor .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(245,158,11,0.32), transparent 60%); }
+
+      .vibe--frontier .scene-hero__cell::before { background:
+        radial-gradient(circle at 50% 50%, rgba(120,113,108,0.4), transparent 60%); }
+      .vibe--frontier .scene-hero__cell:nth-child(2)::before { background:
+        radial-gradient(circle at 30% 70%, rgba(252,211,77,0.32), transparent 60%); }
+      .vibe--frontier .scene-hero__cell:nth-child(3)::before { background:
+        radial-gradient(circle at 70% 30%, rgba(120,113,108,0.4), transparent 60%); }
+      .vibe--frontier .scene-hero__cell:nth-child(4)::before { background:
+        radial-gradient(circle at 50% 50%, rgba(217,119,6,0.32), transparent 60%); }
+
+      /* 氛围色板条 */
+      .scene-palette {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0; height: 12px;
+      }
+      .scene-palette span {
+        display: block;
+      }
+
+      /* 动作按钮行 */
+      .scene-actions {
+        padding: 0.7rem 0.95rem 0.7rem;
+        display: flex; flex-wrap: wrap; gap: 0.4rem;
+        border-bottom: 1px solid var(--border-faint);
+      }
+      .mini-btn {
+        appearance: none;
+        display: inline-flex; align-items: center; gap: 0.32rem;
+        font-family: var(--font-sans);
+        font-size: 0.76rem; font-weight: 500;
+        padding: 0.32rem 0.7rem;
+        border-radius: var(--r-pill);
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border);
+        color: var(--text-soft);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .mini-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .mini-btn--primary {
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+      }
+      .mini-btn--primary:hover {
+        box-shadow: 0 0 22px rgba(6, 182, 212, 0.6);
+      }
+      .mini-btn .cost {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        opacity: 0.85;
+      }
+      .mini-btn svg { width: 12px; height: 12px; }
+
+      /* 缩略图 */
+      .scene-thumbs {
+        display: flex; gap: 0.3rem;
+        padding: 0.55rem 0.95rem 0.6rem;
+        border-bottom: 1px solid var(--border-faint);
+      }
+      .scene-thumb {
+        width: 42px; height: 24px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        cursor: pointer;
+        background: linear-gradient(135deg, #1a1a1f, #0a0a0a);
+        transition: all 0.15s;
+        position: relative;
+      }
+      .scene-thumb::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(120,113,108,0.4), transparent 60%);
+      }
+      .scene-thumb.is-active {
+        border-color: var(--cyan-bright);
+        box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+      }
+      .scene-thumb:hover { border-color: var(--border-strong); }
+
+      /* 场景信息正文 */
+      .scene-card__body {
+        padding: 0.95rem 1.15rem 1.1rem;
+        flex: 1;
+      }
+      .scene-card__name {
+        font-size: 1.05rem; font-weight: 700;
+        color: var(--text);
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        margin: 0 0 0.6rem;
+      }
+      .scene-tag {
+        display: inline-flex; align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.18rem 0.55rem;
+        border-radius: var(--r-pill);
+        color: #c4b5fd;
+        background: rgba(167, 139, 250, 0.14);
+        border: 1px solid rgba(167, 139, 250, 0.4);
+      }
+      .scene-section__label {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-faint);
+        margin: 0 0 0.45rem;
+      }
+      .scene-section__body {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--text-soft);
+        line-height: 1.7;
+      }
+
+      @media (max-width: 1280px) {
+        .scenes-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 800px) {
+        .stage { grid-template-columns: 1fr; }
+        .agent { display: none; }
+      }
+
+      .docs-back {
+        position: fixed; top: 0.9rem; right: 1rem; z-index: 60;
+        font-family: var(--font-mono); font-size: 0.7rem;
+        color: var(--text-faint);
+        background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        padding: 0.32rem 0.85rem; border-radius: var(--r-pill);
+        text-decoration: none; letter-spacing: 0.05em;
+      }
+      .docs-back:hover { color: var(--cyan-bright); border-color: var(--border-strong); }
+    </style>
+  </head>
+  <body>
+    <a class="docs-back" href="../index.html">← Design System</a>
+
+    <header class="project-bar">
+      <button class="project-bar__back" aria-label="返回">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="project-bar__title">
+        霓虹残码：义肢里的姐姐
+        <em>· proj_kqvbt</em>
+      </div>
+      <span class="project-bar__save">已保存</span>
+
+      <div class="project-bar__steps" role="tablist">
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>基础设定</button>
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>大纲与剧本</button>
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>角色</button>
+        <button class="project-step is-active" role="tab"><span class="project-step__dot"></span>场景</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>道具</button>
+      </div>
+
+      <button class="project-bar__open">打开项目画板</button>
+      <div class="project-bar__progress">
+        筹备 <strong>5 / 5</strong><br />
+        还差: 道具
+      </div>
+    </header>
+
+    <div class="stage">
+      <!-- 左：编剧助手 -->
+      <aside class="agent" aria-label="agent">
+        <div class="agent__head">
+          <div class="agent__head-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+            AI 编剧助手
+          </div>
+          <span class="agent__balance">余额 <strong>0</strong></span>
+        </div>
+
+        <div class="agent__list">
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div>
+              <div class="msg__bubble">
+                <strong>9 个场景已全部就绪。</strong>每个场景的视觉描述都按历史古装短剧风格写好了，可以挨个生成概念图，或者直接 <em style="font-style:normal; color:var(--cyan-bright); font-weight:600">批量生成</em> 一次出图。
+              </div>
+              <div class="msg__meta"><strong>ManaReel</strong>12:04</div>
+            </div>
+          </div>
+
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div class="msg__bubble">
+              想给某个场景换风格？
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem">
+                <button class="chip-btn">改成黑泽明风</button>
+                <button class="chip-btn">本地上传参考图</button>
+                <button class="chip-btn">从画板导入</button>
+                <button class="chip-btn">自由文字描述</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-warn">
+            <p class="empty-warn__title">⚠ 积分不足，Agent 已暂停创作</p>
+            <p class="empty-warn__sub">充值后将自动恢复刚才的创作任务</p>
+            <button class="empty-warn__cta">立即充值</button>
+          </div>
+
+          <button class="btn btn--ghost btn--sm agent__add">＋ 再增加一个场景</button>
+        </div>
+
+        <div class="agent__composer">
+          <div class="chat-input">
+            <textarea placeholder="积分不足，请先充值..."></textarea>
+            <div class="chat-input__bar">
+              <div class="chat-input__chips">
+                <button class="chip-btn">📎 附件</button>
+                <button class="chip-btn">⚙ 顶级编剧 ▾</button>
+              </div>
+              <button class="send-btn" aria-label="发送" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右：场景设定 -->
+      <main class="scenes" aria-label="场景设定">
+        <div class="scenes__bar">
+          <h2 class="scenes__title">
+            场景设定
+            <span class="scenes__count">9 个场景 · 4 个已有概念图</span>
+          </h2>
+          <div class="scenes__actions">
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              导出场景
+            </button>
+            <button class="tool-btn tool-btn--primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              批量生成场景
+            </button>
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              添加场景
+            </button>
+          </div>
+        </div>
+
+        <div class="scenes-grid">
+
+          <!-- 1. 咸阳宫大殿 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <span class="scene-hero__title">咸阳宫大殿场景概念设计稿</span>
+              <div class="scene-hero__grid vibe--palace">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#1a0d0a"></span>
+              <span style="background:#3d1810"></span>
+              <span style="background:#7a4a18"></span>
+              <span style="background:#c69a3d"></span>
+              <span style="background:#daa86a"></span>
+              <span style="background:#8a7050"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+              <span class="scene-thumb"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">咸阳宫大殿 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">巍峨高耸的秦代宫殿大殿，黑色巨型立柱上浮雕蟠龙盘旋而上、鳞甲清晰、龙爪张张、气势压迫。正中高台之上，金色龙椅庄严矗立，台阶层层叠叠，铺以暗红织物。殿内火光摇曳，两侧高悬红色帷帐。空气中弥漫着沉香与威压气息。地面铺设黑色光洁石砖，竹简碎片散落其间，烛火在高处颤动。历史古装短剧风格，全景构图，压抑肃杀氛围。</p>
+            </div>
+          </article>
+
+          <!-- 2. 半夫人寝宫小院 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <div class="scene-hero__grid vibe--humble">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#0a0805"></span>
+              <span style="background:#1a1410"></span>
+              <span style="background:#3d3025"></span>
+              <span style="background:#6a5440"></span>
+              <span style="background:#a89878"></span>
+              <span style="background:#cdb898"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">半夫人寝宫小院 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">逃灰寒酸的宫中偏院。院墙斑驳脱落，青苔沿砖缝蔓延。屋内陈设极为简朴，木床、粗陶水缸、破旧案几、布帛灰暗无色。院中一块圆形巨石盘磨摆于地面，表面有碎裂痕迹、碎石粉尘散落周围。屋檐低矮，瓦片参差。窗纸泛黄透光。院角积有一株枯瘦的老柏，枝桠光秃。白日漫射光，整体色调枯黄灰冷，透出冷清压抑与市井落败之气。历史古装短剧风格。</p>
+            </div>
+          </article>
+
+          <!-- 3. 沙丘行宫内殿 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <div class="scene-hero__grid vibe--shadow">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#08070a"></span>
+              <span style="background:#1a1418"></span>
+              <span style="background:#3a2a1d"></span>
+              <span style="background:#65422a"></span>
+              <span style="background:#a87838"></span>
+              <span style="background:#d4a868"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+              <span class="scene-thumb"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">沙丘行宫内殿 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">沙丘行宫深夜内殿。雕梁画栋之间烛火将熄，金色帷帘在穿堂风中无声鼓动。卧床上裹尸的玄色锦被、玉玺与遗诏并置案头，赵高与李斯的影子被烛光投在屏风上、忽长忽短。地面散落几枚散乱的兵符。整体色调暗金与酒红交织，气氛压抑、密谋、危机一触即发。历史古装短剧风格，特写与中景反复切换。</p>
+            </div>
+          </article>
+
+          <!-- 4. 上郡校场 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <div class="scene-hero__grid vibe--field">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#1a1308"></span>
+              <span style="background:#3a2a10"></span>
+              <span style="background:#7a5418"></span>
+              <span style="background:#c4882a"></span>
+              <span style="background:#e4a838"></span>
+              <span style="background:#a83828"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+              <span class="scene-thumb"></span>
+              <span class="scene-thumb"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">上郡校场 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">广阔的边境校场。远山苍茫、风沙翻卷，三万长城军列阵成方，黑色铠甲与玄色战旗压住整个画面。中央高台上摆放着一块从中央劈裂的巨石，石屑撒落周围。烈日西斜，整片色调由土黄向血红过渡，飞扬的尘沙令人窒息。镜头多用低角度仰拍，以呈现压境般的肃杀。历史古装短剧风格。</p>
+            </div>
+          </article>
+
+          <!-- 5. 上郡营地灵堂 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <div class="scene-hero__grid vibe--altar">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#0a0a0c"></span>
+              <span style="background:#1a1a1f"></span>
+              <span style="background:#2a2a30"></span>
+              <span style="background:#5a4a3a"></span>
+              <span style="background:#8a7858"></span>
+              <span style="background:#b8a878"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">上郡营地灵堂 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">军营内临时搭建的灵堂，白幡高悬，素布飘垂，烛火密集排列于灵台两侧，火焰颤动不安。灵柩以黑木为模，置于高台正中，四周白纸叠叠，香炉青烟袅袅升腾。地面为夯土，脚印与龟裂纹路交错蔓延，部分地砖崩碎，碎石散落其间。灵堂外连接开阔营地，黑色旗帜在夜风中猎猎作响。夜色深沉，烛光昏黄，整体弥漫着浓重的悲恸、压抑与肃杀之气。历史古装短剧风格，竖幅冷色调。</p>
+            </div>
+          </article>
+
+          <!-- 6. 咸阳章台宫 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <div class="scene-hero__grid vibe--court">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#0a0a10"></span>
+              <span style="background:#1f0a14"></span>
+              <span style="background:#3d1828"></span>
+              <span style="background:#6a3848"></span>
+              <span style="background:#a85878"></span>
+              <span style="background:#d4a868"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+              <span class="scene-thumb"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">咸阳章台宫 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">咸阳宫中权臣议政的偏殿，殿内布局阴沉森严。案几上摊有摊开的竹简、密信与帛书，烛台火焰低沉。殿柱漆黑，帷幔深色，四角屏影沉重。龙椅台阶较咸阳大殿更为局促，透出专权私议之感。高处悬挂的当灯光线异，映出阴中物件背影。墙上绘有篆式云纹图案，颜色暧深。整体色调醒金、墨绿与黑色交织，充满阴谋、压迫、险恶的政治气息。历史古装短剧风格，窄景深构图。</p>
+            </div>
+          </article>
+
+          <!-- 7. 咸阳天牢 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <span class="scene-hero__title">咸阳天牢</span>
+              <div class="scene-hero__grid vibe--prison">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#040608"></span>
+              <span style="background:#0a0d0a"></span>
+              <span style="background:#1a201c"></span>
+              <span style="background:#3a4a3c"></span>
+              <span style="background:#5a6850"></span>
+              <span style="background:#a8a880"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+              <span class="scene-thumb"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">咸阳天牢 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">咸阳宫地下深处的牢狱，石壁粗糙潮湿、青苔遍布、积水在地面形成浅滩，铁靴踩过发出刺耳回响。粗铁牢门与铁栅栏锈迹斑斑，铁链粗重悬其其上，断裂的铁链碎铁散落两端。走廊铁长幽暗，两侧仅有稀疏火把映青光，光线极弱，大片区域被深重黑暗占据。空气潮湿，有霉味与铁锈气息混杂。牢房尽头空间逼仄，整体色调铁灰与昏黄，氛围极度压抑、阴鸷、与世隔绝。历史古装短剧风格。</p>
+            </div>
+          </article>
+
+          <!-- 8. 上郡公子府 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <span class="scene-hero__title">上郡公子府场景概念设计稿</span>
+              <div class="scene-hero__grid vibe--manor">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#0a0805"></span>
+              <span style="background:#1a1410"></span>
+              <span style="background:#3a2818"></span>
+              <span style="background:#6a4828"></span>
+              <span style="background:#a87838"></span>
+              <span style="background:#d4a868"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+              <span class="scene-thumb"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">上郡公子府 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">上郡边地简陋的公子府邸，石木结构，厅堂陈设简朴。寝室内床棂屋中，地面铺有粗麻席垫，案几上搭有兵书简牍与烛台。夜深时分，月光透过小窗斜入、室内光线昏暗，仅余烛火微荡跳动。黑色气流如薄雾在空气中隐隐环绕，地面石砖有细微龟裂纹路蔓延。整体陈设素朴粗犷，无奢华装饰，透出边地武人修养之所的简肃与神秘气息。历史古装短剧风格，竖幅夜景，幽暗冷调。</p>
+            </div>
+          </article>
+
+          <!-- 9. 大秦边境 -->
+          <article class="scene-card">
+            <div class="scene-hero">
+              <div class="scene-hero__grid vibe--frontier">
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+                <span class="scene-hero__cell"></span>
+              </div>
+            </div>
+            <div class="scene-palette">
+              <span style="background:#0a0a0c"></span>
+              <span style="background:#1a1814"></span>
+              <span style="background:#3a3220"></span>
+              <span style="background:#6a5a38"></span>
+              <span style="background:#a8985c"></span>
+              <span style="background:#c4a878"></span>
+            </div>
+            <div class="scene-actions">
+              <button class="mini-btn mini-btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+                重新生成<span class="cost">✦8</span>
+              </button>
+              <button class="mini-btn">本地上传</button>
+              <button class="mini-btn">自由创作</button>
+              <button class="mini-btn">画板导入</button>
+            </div>
+            <div class="scene-thumbs">
+              <span class="scene-thumb is-active"></span>
+            </div>
+            <div class="scene-card__body">
+              <h3 class="scene-card__name">大秦边境 <span class="scene-tag">SCENE</span></h3>
+              <p class="scene-section__label">视觉描述</p>
+              <p class="scene-section__body">长城之外的辽阔旷野，大漠与戈壁交织。残破的烽燧矗立于黄沙之上，破损的玄色军旗在烈风中猎猎作响。远处山脊轮廓苍茫，落日将整片天空染成血橙与冷紫。一队大秦骑兵的身影在地平线上拉得很长，马蹄激起滚滚烟尘。整体色调粗粝苍凉，金属光泽冷硬，带有边塞苍古与战意未消的史诗感。历史古装短剧风格，超广角全景。</p>
+            </div>
+          </article>
+
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('textarea').forEach((t) => {
+        t.addEventListener('input', () => {
+          t.style.height = 'auto';
+          t.style.height = t.scrollHeight + 'px';
+        });
+      });
+      document.querySelectorAll('.scene-thumbs').forEach((row) => {
+        row.querySelectorAll('.scene-thumb').forEach((t) => {
+          t.addEventListener('click', () => {
+            row.querySelectorAll('.scene-thumb').forEach((x) => x.classList.remove('is-active'));
+            t.classList.add('is-active');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

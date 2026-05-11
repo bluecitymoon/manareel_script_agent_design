@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="../tokens/colors.html">Tokens</a>
+        <a href="./buttons.html" class="is-active">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Components · Chat</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">会话 / <em>Messages · Composer</em></h1>
+        <p class="docs-hero__sub" style="margin:0">
+          AI（青紫渐变）· 用户（白）· 编剧 agent（紫）三类气泡风格，配合 system-chip 和底部 chat-input。
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">气泡 / Message bubbles</h2>
+        </div>
+        <div class="preview" style="padding:1.2rem; gap:0.95rem; max-width:560px">
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div>
+              <div class="msg__bubble">请配置制作参数，开始创作您的短剧集。</div>
+              <div class="msg__meta"><strong>ManaReel</strong>11:48</div>
+            </div>
+          </div>
+          <div class="msg msg--user">
+            <span class="msg__avatar">D</span>
+            <div>
+              <div class="msg__bubble">【确认执行】第 1 集 · 画幅 9:16</div>
+              <div class="msg__meta">11:49</div>
+            </div>
+          </div>
+          <div class="system-chip">邀请 <strong>@编剧</strong> 加入了群聊</div>
+          <div class="msg msg--editor">
+            <span class="msg__avatar">编</span>
+            <div>
+              <div class="msg__bubble">已生成 9 个分镜节点，请在右侧画布查看。预计渲染消耗 9 / 余额 0 — 需要先充值才能继续生成图像。</div>
+              <div class="msg__meta"><strong>编剧</strong>11:50 · ✓ 完成</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">输入栏 / .chat-input</h2>
+        </div>
+        <div class="preview" style="max-width:480px">
+          <div class="chat-input">
+            <textarea placeholder="继续追加要求，例如：把第 3 个分镜的氛围调得更暗、加一个雨夜空镜……"></textarea>
+            <div class="chat-input__bar">
+              <div class="chat-input__chips">
+                <button class="chip-btn">＋ 角色 / 场景 / 道具</button>
+                <button class="chip-btn">⚙ 模型</button>
+              </div>
+              <button class="send-btn" aria-label="发送">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / components · chat</p>
+    </main>
+  </body>
+</html>

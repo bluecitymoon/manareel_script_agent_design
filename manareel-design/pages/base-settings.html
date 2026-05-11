@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaReel · 基础设定</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <style>
+      /* ──────────────────────────────────────────────────────────
+         项目层 chrome — 顶部 appbar 改造为「项目级」二级导航
+         ────────────────────────────────────────────────────────── */
+      .project-bar {
+        height: 56px;
+        display: flex; align-items: center;
+        padding: 0 1.4rem;
+        gap: 1.2rem;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-faint);
+        position: sticky; top: 0; z-index: 30;
+      }
+      .project-bar__back {
+        background: transparent; border: 0;
+        color: var(--text-muted);
+        cursor: pointer; padding: 0.4rem;
+        display: inline-flex; align-items: center;
+        border-radius: var(--r-sm);
+      }
+      .project-bar__back:hover { color: var(--text); background: var(--surface-soft); }
+      .project-bar__title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .project-bar__title em {
+        font-family: var(--font-mono);
+        font-style: normal; font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.06em;
+        margin-left: 0.4rem;
+      }
+      .project-bar__save {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--success);
+        letter-spacing: 0.05em;
+      }
+      .project-bar__save::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+      }
+      .project-bar__steps {
+        flex: 1;
+        display: flex; justify-content: center;
+        gap: 0.4rem;
+      }
+      .project-step {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: var(--r-pill);
+        font-size: 0.84rem; font-weight: 500;
+        color: var(--text-muted);
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .project-step:hover { color: var(--text); background: var(--surface-soft); }
+      .project-step.is-active {
+        color: var(--text);
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+      }
+      .project-step__dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--text-faint);
+      }
+      .project-step.is-active .project-step__dot {
+        background: var(--cyan-bright);
+        box-shadow: 0 0 8px var(--cyan-bright);
+      }
+      .project-step.is-done .project-step__dot { background: var(--success); }
+      .project-bar__open {
+        appearance: none;
+        font-family: var(--font-sans);
+        font-weight: 500; font-size: 0.84rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        padding: 0.42rem 0.9rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .project-bar__open:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.10);
+      }
+      .project-bar__progress {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.05em;
+        text-align: right;
+        line-height: 1.3;
+      }
+      .project-bar__progress strong {
+        color: var(--cyan-bright);
+        font-weight: 600;
+      }
+
+      /* ──────────────────────────────────────────────────────────
+         双栏布局：左侧 chat agent / 右侧 settings
+         ────────────────────────────────────────────────────────── */
+      .stage {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        height: calc(100vh - 56px);
+        min-height: 640px;
+      }
+
+      /* 左：编剧助手 */
+      .agent {
+        display: flex; flex-direction: column;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-faint);
+        min-height: 0;
+      }
+      .agent__head {
+        padding: 0.95rem 1.1rem 0.85rem;
+        border-bottom: 1px solid var(--border-faint);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .agent__head-title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .agent__head-title svg { color: var(--cyan-bright); filter: drop-shadow(0 0 6px var(--cyan-bright)); }
+      .agent__balance {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint);
+        letter-spacing: 0.06em;
+      }
+      .agent__balance strong {
+        color: var(--cyan-bright);
+        font-weight: 600;
+      }
+
+      .agent__list {
+        flex: 1; min-height: 0;
+        overflow-y: auto;
+        padding: 1.1rem 1.05rem;
+        display: flex; flex-direction: column; gap: 0.95rem;
+      }
+      .agent__list::-webkit-scrollbar { width: 8px; }
+      .agent__list::-webkit-scrollbar-thumb {
+        background: var(--border); border-radius: var(--r-pill);
+      }
+
+      .summary-msg {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.85rem 0.95rem;
+        font-size: 0.84rem; color: var(--text-soft);
+        line-height: 1.65;
+      }
+      .summary-msg strong { color: var(--text); font-weight: 600; }
+      .summary-msg em {
+        font-style: normal;
+        color: var(--cyan-bright);
+        font-weight: 600;
+      }
+
+      .applied {
+        align-self: flex-end;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-size: 0.74rem; color: var(--success);
+        background: rgba(74, 222, 128, 0.1);
+        border: 1px solid rgba(74, 222, 128, 0.3);
+        padding: 0.32rem 0.7rem;
+        border-radius: var(--r-pill);
+      }
+      .applied button {
+        background: transparent; border: 0;
+        color: var(--cyan-bright);
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        margin-left: 0.4rem;
+        cursor: pointer;
+      }
+      .applied button:hover { color: #fff; }
+
+      .quick-actions {
+        display: flex; flex-wrap: wrap; gap: 0.45rem;
+        margin-top: 0.2rem;
+      }
+      .quick-actions__hint {
+        width: 100%;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-bottom: 0.3rem;
+      }
+
+      .empty-warn {
+        background: rgba(251, 146, 60, 0.06);
+        border: 1px solid rgba(251, 146, 60, 0.3);
+        border-radius: var(--r-md);
+        padding: 0.95rem 1rem 1rem;
+      }
+      .empty-warn__title {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-weight: 600; font-size: 0.92rem;
+        color: #fdba74;
+        margin: 0 0 0.3rem;
+      }
+      .empty-warn__sub {
+        font-size: 0.78rem; color: var(--text-muted);
+        margin: 0 0 0.85rem;
+      }
+      .empty-warn__cta {
+        appearance: none;
+        width: 100%;
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        color: #fff;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.85rem;
+        border: 0;
+        padding: 0.55rem 1rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+      }
+      .empty-warn__cta:hover { box-shadow: 0 0 28px rgba(6, 182, 212, 0.7); }
+
+      .agent__add {
+        align-self: flex-end;
+      }
+
+      .agent__composer {
+        flex-shrink: 0;
+        padding: 0.7rem 1.05rem 1rem;
+        border-top: 1px solid var(--border-faint);
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* 右：设定面板 */
+      .settings {
+        overflow-y: auto;
+        padding: 1.6rem 1.6rem 3rem;
+      }
+      .settings::-webkit-scrollbar { width: 8px; }
+      .settings::-webkit-scrollbar-thumb {
+        background: var(--border); border-radius: var(--r-pill);
+      }
+
+      .section { margin-bottom: 2.2rem; }
+      .section__head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        margin-bottom: 1rem; gap: 1rem;
+      }
+      .section__title {
+        font-weight: 600; font-size: 1.15rem;
+        color: var(--text); margin: 0;
+      }
+      .section__title::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        background: var(--cyan-bright);
+        border-radius: 50%;
+        margin-right: 0.55rem;
+        vertical-align: middle;
+        box-shadow: 0 0 10px var(--cyan-bright);
+      }
+      .section__hint {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint);
+        letter-spacing: 0.06em;
+      }
+      .section__toggle {
+        background: transparent; border: 0;
+        color: var(--text-faint);
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        cursor: pointer;
+      }
+      .section__toggle:hover { color: var(--cyan-bright); }
+
+      /* 风格切换 segmented */
+      .seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-pill);
+        padding: 4px;
+        margin-bottom: 1.2rem;
+      }
+      .seg__btn {
+        appearance: none;
+        background: transparent;
+        border: 0;
+        color: var(--text-muted);
+        font-family: var(--font-sans);
+        font-size: 0.86rem; font-weight: 500;
+        padding: 0.55rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .seg__btn:hover { color: var(--text); }
+      .seg__btn.is-active {
+        color: var(--text);
+        background: var(--cyan-tint);
+        box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+      }
+
+      /* 风格卡片 */
+      .style-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+        gap: 0.85rem;
+      }
+      .style-card {
+        position: relative;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        display: flex; flex-direction: column;
+      }
+      .style-card:hover {
+        border-color: rgba(34, 211, 238, 0.45);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-cyan);
+      }
+      .style-card.is-active {
+        border-color: var(--cyan-bright);
+        box-shadow:
+          0 0 0 1px var(--cyan-bright),
+          0 0 28px rgba(34, 211, 238, 0.35);
+      }
+      .style-card__cover {
+        position: relative;
+        aspect-ratio: 1 / 1.05;
+        overflow: hidden;
+      }
+      .style-card__cover::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg,
+          transparent 30%,
+          rgba(0, 0, 0, 0.85) 100%);
+        z-index: 1;
+      }
+      .style-card__cover-fill {
+        position: absolute; inset: 0;
+      }
+      .style-card__name {
+        position: absolute;
+        left: 0.7rem; bottom: 0.6rem;
+        z-index: 2;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+        letter-spacing: 0.005em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      }
+      .style-card__check {
+        position: absolute;
+        top: 0.5rem; right: 0.5rem;
+        z-index: 2;
+        width: 22px; height: 22px;
+        border-radius: 50%;
+        background: var(--cyan-bright);
+        color: #050505;
+        display: inline-flex; align-items: center; justify-content: center;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: all 0.18s;
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+      }
+      .style-card.is-active .style-card__check {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .style-card__caption {
+        padding: 0.55rem 0.7rem 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        letter-spacing: 0.04em;
+      }
+
+      /* 风格卡片的封面渐晕（替代真实图片） */
+      .cover--cyber {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(192,38,211,0.6), transparent 60%),
+          radial-gradient(circle at 70% 70%, rgba(6,182,212,0.6), transparent 60%),
+          #1a0d1f;
+      }
+      .cover--gold {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(251,191,36,0.45), transparent 60%),
+          radial-gradient(circle at 70% 70%, rgba(248,113,113,0.45), transparent 60%),
+          #1a0e05;
+      }
+      .cover--silver {
+        background:
+          radial-gradient(circle at 50% 50%, rgba(208,212,241,0.32), transparent 60%),
+          #0a0a0a;
+      }
+      .cover--ink {
+        background:
+          radial-gradient(circle at 50% 30%, rgba(74,222,128,0.4), transparent 60%),
+          #050505;
+      }
+      .cover--neutral {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(99,102,241,0.5), transparent 60%),
+          radial-gradient(circle at 70% 70%, rgba(34,211,238,0.4), transparent 60%),
+          #0a0c1f;
+      }
+      .cover--rose {
+        background:
+          radial-gradient(circle at 40% 40%, rgba(244,63,94,0.55), transparent 60%),
+          radial-gradient(circle at 70% 80%, rgba(217,70,239,0.45), transparent 55%),
+          #18060a;
+      }
+      .cover--epic {
+        background:
+          radial-gradient(circle at 40% 30%, rgba(245,158,11,0.5), transparent 60%),
+          radial-gradient(circle at 70% 70%, rgba(120,113,108,0.4), transparent 60%),
+          #1a1208;
+      }
+      .cover--noir {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(208,212,241,0.18), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(192,38,211,0.18), transparent 55%),
+          #050507;
+      }
+      .cover--warm {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(251,146,60,0.5), transparent 60%),
+          radial-gradient(circle at 70% 70%, rgba(244,63,94,0.5), transparent 60%),
+          #1f0d0a;
+      }
+      .cover--pastel {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(125,211,252,0.4), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(252,211,77,0.3), transparent 55%),
+          #0d141a;
+      }
+      .cover--violet {
+        background:
+          radial-gradient(circle at 50% 30%, rgba(167,139,250,0.5), transparent 60%),
+          radial-gradient(circle at 70% 80%, rgba(192,38,211,0.4), transparent 60%),
+          #0d0a1f;
+      }
+      .cover--sand {
+        background:
+          radial-gradient(circle at 40% 30%, rgba(252,211,77,0.5), transparent 60%),
+          radial-gradient(circle at 60% 80%, rgba(217,119,6,0.4), transparent 60%),
+          #1f1605;
+      }
+      .cover--neon {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(244,63,94,0.55), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(34,211,238,0.45), transparent 55%),
+          #0a0a0a;
+      }
+      .cover--green {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(74,222,128,0.4), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(34,211,238,0.3), transparent 55%),
+          #051a0f;
+      }
+      .cover--royal {
+        background:
+          radial-gradient(circle at 40% 30%, rgba(192,38,211,0.5), transparent 55%),
+          radial-gradient(circle at 70% 80%, rgba(245,158,11,0.4), transparent 55%),
+          #1a0a18;
+      }
+      .cover--retro {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(244,114,182,0.45), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(99,102,241,0.4), transparent 55%),
+          #150a1a;
+      }
+      .cover--blade {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(245,158,11,0.5), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(192,38,211,0.4), transparent 55%),
+          #18120a;
+      }
+
+      /* 基础设定 6 字段栅格 */
+      .field-strip {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1rem;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 1.1rem 1.2rem 1.2rem;
+      }
+      .field-strip__cell {
+        display: flex; flex-direction: column;
+        gap: 0.4rem;
+      }
+      .field-strip__label {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-faint);
+      }
+
+      /* 段控制器（单/多集） */
+      .seg-pair {
+        display: inline-flex;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid var(--border);
+        border-radius: var(--r-pill);
+        padding: 3px;
+        gap: 2px;
+      }
+      .seg-pair__btn {
+        appearance: none;
+        background: transparent; border: 0;
+        color: var(--text-muted);
+        font-family: var(--font-sans);
+        font-size: 0.82rem; font-weight: 500;
+        padding: 0.32rem 0.85rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .seg-pair__btn.is-active {
+        color: var(--text);
+        background: var(--cyan-tint);
+        box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+      }
+
+      /* 数值 input + 单位 */
+      .input-with-unit {
+        position: relative;
+        display: inline-flex; align-items: center;
+      }
+      .input-with-unit input {
+        width: 100%;
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: var(--r-sm);
+        padding: 0.5rem 2rem 0.5rem 0.7rem;
+        outline: none;
+        transition: all 0.15s;
+      }
+      .input-with-unit input:focus {
+        border-color: var(--cyan-bright);
+        box-shadow: 0 0 0 3px var(--cyan-tint);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .input-with-unit__unit {
+        position: absolute; right: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        letter-spacing: 0.04em;
+      }
+
+      /* 系统设置卡片 */
+      .row-card {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem;
+        padding: 0.95rem 1.15rem 1rem;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+      }
+      .row-card__title {
+        font-weight: 600; font-size: 0.95rem;
+        color: var(--text); margin: 0 0 0.25rem;
+      }
+      .row-card__sub {
+        margin: 0;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .switch {
+        position: relative;
+        width: 42px; height: 24px;
+        flex-shrink: 0;
+      }
+      .switch input {
+        appearance: none;
+        position: absolute; inset: 0;
+        margin: 0; cursor: pointer;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border);
+        border-radius: var(--r-pill);
+        transition: all 0.15s;
+      }
+      .switch input::after {
+        content: '';
+        position: absolute;
+        top: 2px; left: 2px;
+        width: 18px; height: 18px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.7);
+        transition: all 0.18s;
+      }
+      .switch input:checked {
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.5);
+        box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+      }
+      .switch input:checked::after {
+        left: 22px;
+        background: var(--cyan-bright);
+      }
+
+      /* 创作定位 chip 组 */
+      .chip-group { margin-bottom: 1rem; }
+      .chip-group:last-child { margin-bottom: 0; }
+      .chip-group__label {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-faint);
+        margin: 0 0 0.55rem;
+      }
+      .chip-group__items {
+        display: flex; flex-wrap: wrap; gap: 0.45rem;
+      }
+      .pos-chip {
+        appearance: none;
+        font-family: var(--font-sans);
+        font-size: 0.8rem; font-weight: 500;
+        color: var(--text-soft);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        padding: 0.38rem 0.95rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .pos-chip:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .pos-chip.is-active {
+        color: var(--cyan-50);
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.5);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+      }
+      .pos-chip--custom {
+        color: var(--cyan-bright);
+        border-style: dashed;
+        border-color: rgba(34, 211, 238, 0.4);
+        background: transparent;
+      }
+
+      .creative-card {
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 1.2rem 1.3rem 1.4rem;
+      }
+
+      @media (max-width: 1180px) {
+        .field-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 980px) {
+        .stage { grid-template-columns: 360px 1fr; }
+        .field-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 800px) {
+        .stage { grid-template-columns: 1fr; }
+        .agent { display: none; }
+      }
+
+      .docs-back {
+        position: fixed; top: 0.9rem; right: 1rem; z-index: 60;
+        font-family: var(--font-mono); font-size: 0.7rem;
+        color: var(--text-faint);
+        background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        padding: 0.32rem 0.85rem; border-radius: var(--r-pill);
+        text-decoration: none; letter-spacing: 0.05em;
+      }
+      .docs-back:hover { color: var(--cyan-bright); border-color: var(--border-strong); }
+    </style>
+  </head>
+  <body>
+    <a class="docs-back" href="../index.html">← Design System</a>
+
+    <header class="project-bar">
+      <button class="project-bar__back" aria-label="返回">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <div class="project-bar__title">
+        霓虹残码：义肢里的姐姐
+        <em>· proj_kqvbt</em>
+      </div>
+      <span class="project-bar__save">已保存</span>
+
+      <div class="project-bar__steps" role="tablist">
+        <button class="project-step is-active" role="tab"><span class="project-step__dot"></span>基础设定</button>
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>大纲与剧本</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>角色</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>场景</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>道具</button>
+      </div>
+
+      <button class="project-bar__open">打开项目画板</button>
+      <div class="project-bar__progress">
+        筹备 <strong>3 / 5</strong><br />
+        还差: 角色、场景
+      </div>
+    </header>
+
+    <div class="stage">
+      <!-- 左：编剧助手 -->
+      <aside class="agent" aria-label="agent">
+        <div class="agent__head">
+          <div class="agent__head-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+            AI 编剧助手
+          </div>
+          <span class="agent__balance">余额 <strong>0</strong></span>
+        </div>
+
+        <div class="agent__list">
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div>
+              <div class="msg__bubble">
+                <strong>全部完成！</strong>《霓虹残码：义肢里的姐姐》忠实还原制作已全部就绪：<br>
+                · <strong>大纲</strong>：5 集（庶子赴边 → 沙丘惊变 → 怒杀赵合 → 咸阳暗局 → 剑出天牢）<br>
+                · <strong>角色</strong>：15 个（嬴昭、秦始皇、赵高 等）<br>
+                · <strong>场景</strong>：9 处 / <strong>道具</strong>：8 件<br>
+                · <strong>分场剧本</strong>：5 集共 30 个 Beat，总时长约 <em>458 秒</em>
+              </div>
+              <div class="msg__meta"><strong>ManaReel</strong>11:48 · 已读完</div>
+            </div>
+          </div>
+
+          <span class="applied">
+            ✓ 已应用到工作台
+            <button>重新应用</button>
+          </span>
+
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div class="msg__bubble">
+              项目已完整生成，接下来你想做什么？
+              <div class="quick-actions" style="margin-top:0.6rem">
+                <button class="chip-btn">直接进入视频生成</button>
+                <button class="chip-btn">查看并调整某集分场剧本</button>
+                <button class="chip-btn">修改某个角色 / 场景设定</button>
+                <button class="chip-btn">修改某集大纲内容</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-warn">
+            <p class="empty-warn__title">⚠ 积分不足，Agent 已暂停创作</p>
+            <p class="empty-warn__sub">充值后将自动恢复刚才的创作任务</p>
+            <button class="empty-warn__cta">立即充值</button>
+          </div>
+
+          <button class="btn btn--ghost btn--sm agent__add">＋ 再增加一集</button>
+        </div>
+
+        <div class="agent__composer">
+          <div class="chat-input">
+            <textarea placeholder="积分不足，请先充值..."></textarea>
+            <div class="chat-input__bar">
+              <div class="chat-input__chips">
+                <button class="chip-btn">📎 附件</button>
+                <button class="chip-btn">⚙ 顶级编剧 ▾</button>
+              </div>
+              <button class="send-btn" aria-label="发送" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右：基础设定 -->
+      <main class="settings" aria-label="基础设定">
+
+        <!-- 画风 -->
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">画风</h2>
+            <span class="section__hint">visual style · 17 presets</span>
+          </div>
+
+          <div class="seg" role="tablist">
+            <button class="seg__btn" role="tab">AI 真人剧</button>
+            <button class="seg__btn is-active" role="tab">AI 漫剧</button>
+            <button class="seg__btn" role="tab">自定义</button>
+          </div>
+
+          <div class="style-grid">
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--gold"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">美型古装</span>
+              </div>
+              <div class="style-card__caption">仙侠 · 美颜 · 东方</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--neon"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">现代短剧</span>
+              </div>
+              <div class="style-card__caption">逆袭 · 复仇 · 都市</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--royal"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">经典古装</span>
+              </div>
+              <div class="style-card__caption">古装 · 宫廷 · 历史</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--epic"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">院线电影风</span>
+              </div>
+              <div class="style-card__caption">电影 · 质感 · 好莱坞</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--sand"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">张艺谋风格</span>
+              </div>
+              <div class="style-card__caption">历史 · 大片 · 仪式感</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--blade"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">欧洲史诗风格</span>
+              </div>
+              <div class="style-card__caption">史诗 · 历史 · 恢宏</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--cyber"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">银翼杀手风格</span>
+              </div>
+              <div class="style-card__caption">未来 · 废墟 · 孤独</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--noir"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">权力的游戏</span>
+              </div>
+              <div class="style-card__caption">中世纪 · 战争 · 史诗 · 暗黑</div>
+            </article>
+
+            <article class="style-card is-active">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--rose"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">剧情犯罪</span>
+              </div>
+              <div class="style-card__caption">毒枭 · 监狱 · 剧情</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--pastel"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">现代韩剧风</span>
+              </div>
+              <div class="style-card__caption">言情 · 都市 · 偶像</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--silver"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">黑泽明风格</span>
+              </div>
+              <div class="style-card__caption">武士 · 黑白 · 磅礴</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--neutral"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">诺兰风格</span>
+              </div>
+              <div class="style-card__caption">烧脑 · 冷调 · 宏大 · 严肃</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--warm"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">昆汀·塔伦蒂诺</span>
+              </div>
+              <div class="style-card__caption">暴力 · 复古 · cult</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--violet"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">大卫·林奇风格</span>
+              </div>
+              <div class="style-card__caption">诡异 · 梦境 · 暗黑</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--retro"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">韦斯·安德森风格</span>
+              </div>
+              <div class="style-card__caption">对称 · 马卡龙色 · 精致</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--neon"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">王家卫风格</span>
+              </div>
+              <div class="style-card__caption">暧昧 · 霓虹 · 孤独</div>
+            </article>
+
+            <article class="style-card">
+              <div class="style-card__cover">
+                <div class="style-card__cover-fill cover--green"></div>
+                <span class="style-card__check">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="style-card__name">邵氏武侠</span>
+              </div>
+              <div class="style-card__caption">复古 · 武侠 · 酱板鸭</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 基础设定 -->
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">基础设定</h2>
+            <span class="section__hint">project · meta</span>
+          </div>
+
+          <div class="field-strip">
+            <div class="field-strip__cell">
+              <span class="field-strip__label">集模式</span>
+              <div class="seg-pair">
+                <button class="seg-pair__btn">单集</button>
+                <button class="seg-pair__btn is-active">多集</button>
+              </div>
+            </div>
+            <div class="field-strip__cell">
+              <span class="field-strip__label">比例</span>
+              <select class="select">
+                <option>📺 16:9</option>
+                <option>📱 9:16</option>
+                <option>⏹ 1:1</option>
+                <option>📷 4:3</option>
+              </select>
+            </div>
+            <div class="field-strip__cell">
+              <span class="field-strip__label">首集时长</span>
+              <span class="input-with-unit">
+                <input type="text" value="120" />
+                <span class="input-with-unit__unit">秒</span>
+              </span>
+            </div>
+            <div class="field-strip__cell">
+              <span class="field-strip__label">后续集时长</span>
+              <span class="input-with-unit">
+                <input type="text" value="60" />
+                <span class="input-with-unit__unit">秒</span>
+              </span>
+            </div>
+            <div class="field-strip__cell">
+              <span class="field-strip__label">视频语言</span>
+              <select class="select">
+                <option>中文</option>
+                <option>English</option>
+                <option>日本語</option>
+              </select>
+            </div>
+            <div class="field-strip__cell">
+              <span class="field-strip__label">魅力尺度</span>
+              <select class="select">
+                <option>全年龄</option>
+                <option>青少年</option>
+                <option>成人</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 系统设置 -->
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">系统设置</h2>
+            <span class="section__hint">automation</span>
+          </div>
+
+          <div class="row-card">
+            <div>
+              <p class="row-card__title">自动审查优化</p>
+              <p class="row-card__sub">生成大纲和剧本后，AI 会自动进行一轮审查优化；开启后剧本质量更高，但生成耗时会增加，建议开启。</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" />
+            </label>
+          </div>
+        </section>
+
+        <!-- 创作定位 -->
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">创作定位</h2>
+            <button class="section__toggle">收起 ▴</button>
+          </div>
+
+          <div class="creative-card">
+            <div class="chip-group">
+              <p class="chip-group__label">受众</p>
+              <div class="chip-group__items">
+                <button class="pos-chip is-active">男频</button>
+                <button class="pos-chip">女频</button>
+                <button class="pos-chip">全年龄</button>
+                <button class="pos-chip pos-chip--custom">＋ 自定义...</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <p class="chip-group__label">题材</p>
+              <div class="chip-group__items">
+                <button class="pos-chip">现言都市</button>
+                <button class="pos-chip">古言宫廷</button>
+                <button class="pos-chip">仙侠玄幻</button>
+                <button class="pos-chip">校园青春</button>
+                <button class="pos-chip">年代情感</button>
+                <button class="pos-chip">民国传奇</button>
+                <button class="pos-chip is-active">悬疑刑侦</button>
+                <button class="pos-chip">恐怖灵异</button>
+                <button class="pos-chip is-active">科幻机甲</button>
+                <button class="pos-chip">武侠动作</button>
+                <button class="pos-chip">职场商战</button>
+                <button class="pos-chip">乡村现实</button>
+                <button class="pos-chip">奇幻脑洞</button>
+                <button class="pos-chip">家庭情感</button>
+                <button class="pos-chip">求生冒险</button>
+                <button class="pos-chip">轻喜剧</button>
+                <button class="pos-chip pos-chip--custom">＋ 自定义...</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <p class="chip-group__label">核心情感</p>
+              <div class="chip-group__items">
+                <button class="pos-chip is-active">逆袭爽感</button>
+                <button class="pos-chip">甜宠暖心</button>
+                <button class="pos-chip is-active">悬疑紧张</button>
+                <button class="pos-chip is-active">复仇快感</button>
+                <button class="pos-chip">家庭温情</button>
+                <button class="pos-chip pos-chip--custom">＋ 自定义...</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <p class="chip-group__label">背景</p>
+              <div class="chip-group__items">
+                <button class="pos-chip">现代</button>
+                <button class="pos-chip">古代</button>
+                <button class="pos-chip">民国</button>
+                <button class="pos-chip is-active">架空</button>
+                <button class="pos-chip">校园</button>
+                <button class="pos-chip">职场</button>
+                <button class="pos-chip">乡村</button>
+                <button class="pos-chip">荒野</button>
+                <button class="pos-chip">宫廷</button>
+                <button class="pos-chip pos-chip--custom">＋ 自定义...</button>
+              </div>
+            </div>
+
+            <div class="chip-group">
+              <p class="chip-group__label">设定</p>
+              <div class="chip-group__items">
+                <button class="pos-chip">重生</button>
+                <button class="pos-chip">穿越</button>
+                <button class="pos-chip is-active">系统</button>
+                <button class="pos-chip">马甲</button>
+                <button class="pos-chip">先婚后爱</button>
+                <button class="pos-chip">追妻火葬场</button>
+                <button class="pos-chip">大女主</button>
+                <button class="pos-chip">大男主</button>
+                <button class="pos-chip">强者回归</button>
+                <button class="pos-chip">破镜重圆</button>
+                <button class="pos-chip pos-chip--custom">＋ 自定义...</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script>
+      // segmented switcher (画风)
+      document.querySelectorAll('.seg').forEach((seg) => {
+        seg.querySelectorAll('.seg__btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            seg.querySelectorAll('.seg__btn').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+          });
+        });
+      });
+
+      // segmented pair (单 / 多集)
+      document.querySelectorAll('.seg-pair').forEach((seg) => {
+        seg.querySelectorAll('.seg-pair__btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            seg.querySelectorAll('.seg-pair__btn').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+          });
+        });
+      });
+
+      // style cards: single select
+      document.querySelectorAll('.style-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.style-card').forEach((c) => c.classList.remove('is-active'));
+          card.classList.add('is-active');
+        });
+      });
+
+      // chip groups: multi-select toggle
+      document.querySelectorAll('.chip-group__items').forEach((group) => {
+        group.querySelectorAll('.pos-chip:not(.pos-chip--custom)').forEach((chip) => {
+          chip.addEventListener('click', () => chip.classList.toggle('is-active'));
+        });
+      });
+
+      // textareas autosize
+      document.querySelectorAll('textarea').forEach((t) => {
+        t.addEventListener('input', () => {
+          t.style.height = 'auto';
+          t.style.height = t.scrollHeight + 'px';
+        });
+      });
+
+      // creative section collapse
+      const collapseBtn = document.querySelector('.section__toggle');
+      const creativeCard = document.querySelector('.creative-card');
+      let collapsed = false;
+      collapseBtn?.addEventListener('click', () => {
+        collapsed = !collapsed;
+        creativeCard.style.display = collapsed ? 'none' : '';
+        collapseBtn.textContent = collapsed ? '展开 ▾' : '收起 ▴';
+      });
+    </script>
+  </body>
+</html>

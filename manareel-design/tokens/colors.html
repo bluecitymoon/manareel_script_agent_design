@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tokens · 色板 / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="./colors.html" class="is-active">Tokens</a>
+        <a href="../components/buttons.html">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Tokens · Colors</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">色板 / <em>Color</em></h1>
+        <p class="docs-hero__sub" style="margin:0">
+          整个色板围绕「黑底 + 冷色淡紫白边框 + 青/紫 霓虹强调」展开。
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">表面 / Surfaces</h2>
+          <span class="docs-section__hint">--bg · --surface*</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--bg)"></div>
+            <div class="swatch__meta"><strong>--bg</strong><code>#000000</code><span>页面底色</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--bg-elev)"></div>
+            <div class="swatch__meta"><strong>--bg-elev</strong><code>#0a0a0a</code><span>抬升层</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--bg-mid)"></div>
+            <div class="swatch__meta"><strong>--bg-mid</strong><code>#121214</code><span>中间层</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--surface-solid)"></div>
+            <div class="swatch__meta"><strong>--surface-solid</strong><code>#161618</code><span>不透明卡片</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:rgba(0,0,0,.55); backdrop-filter:blur(20px)"></div>
+            <div class="swatch__meta"><strong>--surface</strong><code>rgba(0,0,0,.55)</code><span>毛玻璃卡片</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--surface-soft)"></div>
+            <div class="swatch__meta"><strong>--surface-soft</strong><code>rgba(255,255,255,.04)</code><span>hover 微亮</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--surface-strong)"></div>
+            <div class="swatch__meta"><strong>--surface-strong</strong><code>rgba(255,255,255,.08)</code><span>强调浮层</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">边框 / Borders</h2>
+          <span class="docs-section__hint">冷色淡紫白</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; border-bottom:2px solid var(--border-faint)"></div>
+            <div class="swatch__meta"><strong>--border-faint</strong><code>rgba(208,212,241,.08)</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; border-bottom:2px solid var(--border)"></div>
+            <div class="swatch__meta"><strong>--border</strong><code>rgba(208,212,241,.16)</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; border-bottom:2px solid var(--border-strong)"></div>
+            <div class="swatch__meta"><strong>--border-strong</strong><code>rgba(208,212,241,.28)</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">文字 / Text</h2>
+          <span class="docs-section__hint">不透明白</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; color:var(--text); display:flex; align-items:center; justify-content:center; font-weight:600">主文字 100</div>
+            <div class="swatch__meta"><strong>--text</strong><code>#ffffff</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; color:var(--text-soft); display:flex; align-items:center; justify-content:center; font-weight:600">正文 82</div>
+            <div class="swatch__meta"><strong>--text-soft</strong><code>rgba(255,255,255,.82)</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; color:var(--text-muted); display:flex; align-items:center; justify-content:center; font-weight:600">辅助 60</div>
+            <div class="swatch__meta"><strong>--text-muted</strong><code>rgba(255,255,255,.6)</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0a0a0a; color:var(--text-faint); display:flex; align-items:center; justify-content:center; font-weight:600">极弱 38</div>
+            <div class="swatch__meta"><strong>--text-faint</strong><code>rgba(255,255,255,.38)</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">强调色 / Cyan</h2>
+          <span class="docs-section__hint">--cyan · --cyan-bright · --cyan-tint</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--cyan)"></div>
+            <div class="swatch__meta"><strong>--cyan</strong><code>#06b6d4</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--cyan-bright)"></div>
+            <div class="swatch__meta"><strong>--cyan-bright</strong><code>#22d3ee</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--cyan-50)"></div>
+            <div class="swatch__meta"><strong>--cyan-50</strong><code>#ecfeff</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--cyan-tint)"></div>
+            <div class="swatch__meta"><strong>--cyan-tint</strong><code>rgba(6,182,212,.20)</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">副色 / Fuchsia</h2>
+          <span class="docs-section__hint">霓虹外发光</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--fuchsia)"></div>
+            <div class="swatch__meta"><strong>--fuchsia</strong><code>#c026d3</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--fuchsia-soft)"></div>
+            <div class="swatch__meta"><strong>--fuchsia-soft</strong><code>rgba(192,38,211,.22)</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">状态 / Status</h2>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--success)"></div>
+            <div class="swatch__meta"><strong>--success</strong><code>#4ade80</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--warn)"></div>
+            <div class="swatch__meta"><strong>--warn</strong><code>#fbbf24</code></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background:var(--danger)"></div>
+            <div class="swatch__meta"><strong>--danger</strong><code>#f87171</code></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / tokens · colors</p>
+    </main>
+  </body>
+</html>

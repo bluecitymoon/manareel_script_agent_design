@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas Node / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="../tokens/colors.html">Tokens</a>
+        <a href="./buttons.html" class="is-active">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Components · Canvas</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">分镜节点 / <em>Storyboard Node</em></h1>
+        <p class="docs-hero__sub" style="margin:0">.node 共 4 种氛围色 + 一个虚线占位状态，使用 radial-gradient 描绘氛围。</p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">四种氛围 / Vibes</h2>
+        </div>
+        <div class="preview" style="padding:1.4rem">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1rem">
+            <article class="node node--cyber">
+              <div class="node__head"><strong>S1</strong><span>0:00 — 0:08</span></div>
+              <div class="node__preview">霓虹 · cyber</div>
+              <div class="node__caption">青 + 紫渐晕，赛博朋克。</div>
+            </article>
+            <article class="node node--warm">
+              <div class="node__head"><strong>S2</strong><span>0:08 — 0:16</span></div>
+              <div class="node__preview">暖色 · warm</div>
+              <div class="node__caption">橙 + 玫瑰色调，情感铺垫。</div>
+            </article>
+            <article class="node node--ink">
+              <div class="node__head"><strong>S3</strong><span>0:16 — 0:23</span></div>
+              <div class="node__preview">墨绿 · ink</div>
+              <div class="node__caption">极暗 + 单色绿。</div>
+            </article>
+            <article class="node node--neutral">
+              <div class="node__head"><strong>S4</strong><span>0:23 — 0:31</span></div>
+              <div class="node__preview">中性 · neutral</div>
+              <div class="node__caption">青 + 靛蓝，科技中性。</div>
+            </article>
+            <article class="node node--placeholder">
+              <span style="font-size: 1.6rem; line-height: 1; margin-bottom: 0.4rem; color: var(--cyan-bright); text-shadow: var(--neon-text-glow)">⋯</span>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em">余下分镜待生成</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">画布背景 / Canvas grid</h2>
+          <span class="docs-section__hint">点阵 + 中央晕</span>
+        </div>
+        <div class="preview" style="padding:0; overflow:hidden; height:280px; background:radial-gradient(circle at 1px 1px, rgba(208,212,241,0.16) 1px, transparent 1.5px) 0 0 / 22px 22px, radial-gradient(ellipse at 50% 50%, rgba(6,182,212,0.06), transparent 70%), var(--bg)">
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / components · canvas</p>
+    </main>
+  </body>
+</html>

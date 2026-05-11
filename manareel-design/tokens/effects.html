@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tokens · 效果 / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="./colors.html" class="is-active">Tokens</a>
+        <a href="../components/buttons.html">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Tokens · Effects</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">效果 / <em>Glow · Shadow · Radius</em></h1>
+        <p class="docs-hero__sub" style="margin:0">
+          霓虹光晕、卡片阴影、圆角与背景渐晕，是构成 ManaReel 视觉氛围的关键。
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">霓虹文字 / Neon text</h2>
+          <span class="docs-section__hint">--neon-text-glow</span>
+        </div>
+        <div class="preview" style="text-align:center; padding:2.6rem 1.4rem">
+          <div style="font-size:3rem; font-weight:700; color:var(--cyan-50); text-shadow:var(--neon-text-glow); letter-spacing:-0.005em; line-height:1">ManaReel</div>
+          <div class="preview__caption">cyan-50 + 三层 text-shadow（青 → 青 → 紫）</div>
+          <pre class="preview__code">color: var(--cyan-50);
+text-shadow:
+  rgba(16,185,214,.85) 0 0 1px,
+  rgba(34,211,238,.45) 0 0 16px,
+  rgba(192,38,211,.28) 0 0 32px;</pre>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">卡片阴影 / Shadows</h2>
+        </div>
+        <div class="docs-grid" style="grid-template-columns:repeat(auto-fill, minmax(240px, 1fr))">
+          <div class="preview" style="padding:1.6rem; align-items:center; justify-content:center">
+            <div style="width:100%; height:100px; border-radius:var(--r-md); background:rgba(0,0,0,.55); backdrop-filter:blur(20px); border:1px solid var(--border); box-shadow:var(--shadow-card); display:flex; align-items:center; justify-content:center; color:var(--text-muted)">--shadow-card</div>
+            <div class="preview__caption" style="margin-top:0.5rem">0 8px 32px rgba(0,0,0,.5)</div>
+          </div>
+          <div class="preview" style="padding:1.6rem; align-items:center; justify-content:center">
+            <div style="width:100%; height:100px; border-radius:var(--r-md); background:rgba(0,0,0,.55); backdrop-filter:blur(20px); border:1px solid var(--border); box-shadow:var(--shadow-cyan); display:flex; align-items:center; justify-content:center; color:var(--cyan-bright)">--shadow-cyan</div>
+            <div class="preview__caption" style="margin-top:0.5rem">0 0 0 1px rgba(6,182,212,.45), 0 0 24px rgba(6,182,212,.18)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">圆角 / Radii</h2>
+        </div>
+        <div class="docs-grid" style="grid-template-columns:repeat(auto-fill, minmax(180px, 1fr))">
+          <div class="preview" style="padding:1rem; align-items:center; justify-content:center">
+            <div style="width:80px; height:80px; border-radius:var(--r-sm); background:linear-gradient(135deg,var(--cyan),var(--fuchsia))"></div>
+            <div class="preview__caption">--r-sm · 10px</div>
+          </div>
+          <div class="preview" style="padding:1rem; align-items:center; justify-content:center">
+            <div style="width:80px; height:80px; border-radius:var(--r-md); background:linear-gradient(135deg,var(--cyan),var(--fuchsia))"></div>
+            <div class="preview__caption">--r-md · 16px</div>
+          </div>
+          <div class="preview" style="padding:1rem; align-items:center; justify-content:center">
+            <div style="width:80px; height:80px; border-radius:var(--r-lg); background:linear-gradient(135deg,var(--cyan),var(--fuchsia))"></div>
+            <div class="preview__caption">--r-lg · 20px</div>
+          </div>
+          <div class="preview" style="padding:1rem; align-items:center; justify-content:center">
+            <div style="width:120px; height:36px; border-radius:var(--r-pill); background:linear-gradient(135deg,var(--cyan),var(--fuchsia))"></div>
+            <div class="preview__caption">--r-pill · 9999px</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">背景渐晕 / Page glow</h2>
+          <span class="docs-section__hint">body 顶/底两个 radial-gradient</span>
+        </div>
+        <div class="preview" style="padding:0; overflow:hidden">
+          <div style="height:200px; background:#000; background-image: radial-gradient(ellipse 1200px 600px at 50% -10%, rgba(192,38,211,0.12), transparent 60%), radial-gradient(ellipse 1000px 500px at 50% 110%, rgba(6,182,212,0.10), transparent 60%);"></div>
+          <pre class="preview__code">background-image:
+  radial-gradient(ellipse 1200px 600px at 50% -10%,
+    rgba(192,38,211,0.12), transparent 60%),
+  radial-gradient(ellipse 1000px 500px at 50% 110%,
+    rgba(6,182,212,0.10), transparent 60%);</pre>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / tokens · effects</p>
+    </main>
+  </body>
+</html>

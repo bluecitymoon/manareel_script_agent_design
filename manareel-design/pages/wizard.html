@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaReel · 生成与核对</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <style>
+      .wizard {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 2.4rem 1.5rem 4rem;
+      }
+      @media (max-width: 1100px) {
+        .field-row { grid-template-columns: 130px 1fr; gap: 1rem; }
+      }
+      .docs-back {
+        position: fixed; top: 1rem; left: 1rem; z-index: 60;
+        font-family: var(--font-mono); font-size: 0.72rem;
+        color: var(--text-faint);
+        background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        padding: 0.32rem 0.85rem; border-radius: var(--r-pill);
+        text-decoration: none; letter-spacing: 0.05em;
+      }
+      .docs-back:hover { color: var(--cyan-bright); border-color: var(--border-strong); }
+    </style>
+  </head>
+  <body>
+    <a class="docs-back" href="../index.html">← Design System</a>
+
+    <header class="appbar">
+      <div class="appbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel
+      </div>
+      <nav class="appbar__nav">
+        <a href="./home.html">首页</a>
+        <a href="#" class="is-active">补全剧本</a>
+      </nav>
+      <div class="appbar__right">
+        <button class="btn btn--ghost btn--sm">退出向导</button>
+        <div class="avatar">D</div>
+      </div>
+    </header>
+
+    <main class="wizard">
+      <div class="stepper">
+        <span class="stepper__item is-done">
+          <span class="stepper__num">1</span>
+          输入源稿
+        </span>
+        <span class="stepper__line"></span>
+        <span class="stepper__item is-active">
+          <span class="stepper__num">2</span>
+          生成与核对
+        </span>
+      </div>
+
+      <div class="wcard">
+        <div class="wcard__head">
+          <p class="wcard__eyebrow">Step 2 · Review &amp; refine</p>
+          <h2 class="wcard__title">这是 ManaReel 给出的<em>一稿</em>，你来定型。</h2>
+        </div>
+        <div class="wcard__body">
+          <div class="field-row">
+            <label class="field-label">剧名 <small>title</small></label>
+            <input class="field-input" value="霓虹残码：义肢里的姐姐" />
+          </div>
+          <div class="field-row">
+            <label class="field-label">剧集类型 <small>genre</small></label>
+            <input class="field-input" value="赛博朋克 · 悬疑" />
+          </div>
+          <div class="field-row">
+            <label class="field-label">剧情总纲 <small>logline</small></label>
+            <textarea class="field-textarea">在赛博朋克风格的新东京，沉默寡言的女机修师林夏一直靠修理义肢维持生计。她的右臂是当年为了救她而死于实验室爆炸的姐姐留下的唯一遗物。午夜时分，林夏的义肢总会不受控制地写下神秘代码，她顺着代码的线索追查，发现这是姐姐被困在义肢里的意识碎片，而当年的爆炸并非意外，是巨型科技公司为了掩盖非法意识转移实验的阴谋……</textarea>
+          </div>
+
+          <div class="field-row">
+            <label class="field-label">角色设定 <small>characters · 3</small></label>
+            <div style="display:flex; flex-direction:column; gap:0.85rem">
+              <div class="character-card">
+                <div class="character-card__head">
+                  <span class="character-card__title">林夏 <em>主角</em></span>
+                  <button class="btn btn--text btn--sm">移除</button>
+                </div>
+                <div class="character-card__grid">
+                  <div class="character-card__row">
+                    <span>形象描述</span>
+                    <p>二十多岁，齐耳短发，右侧太阳穴有一道浅疤，常穿沾油工装，右臂为暗银色机械义肢。</p>
+                  </div>
+                  <div class="character-card__row">
+                    <span>性格设定</span>
+                    <p>沉默寡言，观察力敏锐，外冷内热；面对不公会爆发出惊人的勇气。</p>
+                  </div>
+                  <div class="character-card__row is-full">
+                    <span>主角核心动机</span>
+                    <p>查明姐姐死亡的真相，为姐姐报仇，揭露科技公司的阴谋。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="character-card">
+                <div class="character-card__head">
+                  <span class="character-card__title">林玥 <em>配角</em></span>
+                  <button class="btn btn--text btn--sm">移除</button>
+                </div>
+                <div class="character-card__grid">
+                  <div class="character-card__row">
+                    <span>形象描述</span>
+                    <p>生前长相清秀的科研人员，留着长发；在意识碎片中以白衣样貌出现。</p>
+                  </div>
+                  <div class="character-card__row">
+                    <span>性格设定</span>
+                    <p>温柔睿智，心思缜密，有极强的正义感；为保护妹妹甘愿牺牲自己。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="character-card">
+                <div class="character-card__head">
+                  <span class="character-card__title">赵凯 <em>反派</em></span>
+                  <button class="btn btn--text btn--sm">移除</button>
+                </div>
+                <div class="character-card__grid">
+                  <div class="character-card__row">
+                    <span>形象描述</span>
+                    <p>四十多岁，黑色西装一丝不苟，眼神锐利，嘴角常带虚伪笑容。</p>
+                  </div>
+                  <div class="character-card__row">
+                    <span>性格设定</span>
+                    <p>心狠手辣，为达目的不择手段；视人命如草芥，擅长以伪装掩盖罪行。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="add-row">
+                <button class="ghost-add">＋ 添加角色</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="field-label">分集剧本 <small>episodes · 4</small></label>
+            <div style="display:flex; flex-direction:column; gap:0.85rem">
+              <div class="episode-card">
+                <div class="episode-card__head">
+                  <span class="episode-card__title">第 1 集 <em>· 午夜的代码</em></span>
+                  <span class="pill pill--cyan">主角登场</span>
+                </div>
+                <div class="episode-card__body">场景：林夏的修理铺—内—夜
+△ 昏暗的修理铺里，只有一盏破旧的霓虹灯管在闪烁，林夏坐在工作台前，正用螺丝刀调试一个机械义肢。
+△ 墙上的电子时钟跳到午夜十二点，林夏停下手中的活，揉了揉酸痛的脖子。
+△ 突然，她的右臂义肢猛地抬起，不受控制地抓过桌上的电子画板，指尖的触控笔开始快速滑动。
+林夏：「你干什么！」</div>
+              </div>
+              <div class="episode-card">
+                <div class="episode-card__head">
+                  <span class="episode-card__title">第 2 集 <em>· 姐姐的线索</em></span>
+                  <span class="pill">推进</span>
+                </div>
+                <div class="episode-card__body">场景：旧居公寓—内—清晨
+△ 阳光从积灰的百叶窗透进来，林夏在母亲留下的旧木柜前翻找着姐姐林玥的遗物……</div>
+              </div>
+              <div class="add-row">
+                <button class="ghost-add">＋ 添加一集</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wcard__foot">
+          <div style="display:inline-flex; gap:0.4rem">
+            <button class="btn btn--ghost btn--sm">← 上一步</button>
+            <button class="btn btn--ghost btn--sm">⟳ 重新生成</button>
+          </div>
+          <div style="display:inline-flex; align-items:center; gap:0.65rem">
+            <span class="pill pill--success">✓ 已通过校验</span>
+            <button class="btn btn--primary">保存并进入编辑 →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.querySelectorAll('textarea').forEach((t) => {
+        t.addEventListener('input', () => {
+          t.style.height = 'auto';
+          t.style.height = t.scrollHeight + 'px';
+        });
+      });
+    </script>
+  </body>
+</html>

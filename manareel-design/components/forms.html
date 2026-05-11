@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forms / ManaReel Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+  </head>
+  <body>
+    <header class="docs-topbar">
+      <div class="docs-topbar__brand">
+        <span class="appbar__brand-mark">M</span>
+        ManaReel <em>· Design System</em>
+      </div>
+      <nav class="docs-topbar__nav">
+        <a href="../index.html">概览</a>
+        <a href="../tokens/colors.html">Tokens</a>
+        <a href="./buttons.html" class="is-active">组件</a>
+        <a href="../pages/home.html">页面示例</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <section class="docs-hero" style="text-align:left; padding:1.4rem 0 0.4rem">
+        <p class="docs-hero__eyebrow">Components · Forms</p>
+        <h1 class="docs-hero__title" style="font-size:2rem">表单 / <em>Inputs · Select · Ratio</em></h1>
+        <p class="docs-hero__sub" style="margin:0">深色磨砂底 + 青色 focus 环 = ManaReel 表单标志性手感。</p>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">单行输入 / .field-input</h2>
+        </div>
+        <div class="preview">
+          <div class="field-row">
+            <label class="field-label">剧名 <small>title</small></label>
+            <input class="field-input" value="霓虹残码：义肢里的姐姐" />
+          </div>
+          <div class="field-row">
+            <label class="field-label">剧集类型 <small>genre</small></label>
+            <input class="field-input" placeholder="例：赛博朋克 · 悬疑" />
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">多行输入 / .field-textarea</h2>
+        </div>
+        <div class="preview">
+          <div class="field-row">
+            <label class="field-label">剧情总纲 <small>logline</small></label>
+            <textarea class="field-textarea">在赛博朋克风格的新东京，沉默寡言的女机修师林夏一直靠修理义肢维持生计……</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">下拉 / .select</h2>
+          <span class="docs-section__hint">用 SVG 内嵌作下拉箭头</span>
+        </div>
+        <div class="preview" style="max-width:320px">
+          <div class="config-block__label">选择剧集</div>
+          <select class="select">
+            <option>第 1 集 · 午夜的代码</option>
+            <option>第 2 集 · 姐姐的线索</option>
+            <option>第 3 集 · 危险逼近</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">画幅卡 / .ratio-card</h2>
+          <span class="docs-section__hint">两栏选择，is-active 与 is-landscape 修饰</span>
+        </div>
+        <div class="preview" style="max-width:360px">
+          <div class="ratio-grid">
+            <label class="ratio-card is-active">
+              <span class="ratio-card__icon"></span>
+              <span class="ratio-card__text">
+                <strong>竖屏 9:16</strong>
+                <span>短视频常用</span>
+              </span>
+            </label>
+            <label class="ratio-card is-landscape">
+              <span class="ratio-card__icon"></span>
+              <span class="ratio-card__text">
+                <strong>横屏 16:9</strong>
+                <span>电脑端预览</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section__head">
+          <h2 class="docs-section__title">配置块 / .config-block</h2>
+          <span class="docs-section__hint">把多个表单堆叠到一张磨砂卡里</span>
+        </div>
+        <div class="preview" style="max-width:380px">
+          <div class="config-block">
+            <div>
+              <div class="config-block__label">选择剧集</div>
+              <select class="select">
+                <option>第 1 集 · 午夜的代码</option>
+                <option>第 2 集 · 姐姐的线索</option>
+              </select>
+            </div>
+            <div>
+              <div class="config-block__label">画幅</div>
+              <div class="ratio-grid">
+                <label class="ratio-card is-active">
+                  <span class="ratio-card__icon"></span>
+                  <span class="ratio-card__text"><strong>9:16</strong><span>竖屏</span></span>
+                </label>
+                <label class="ratio-card is-landscape">
+                  <span class="ratio-card__icon"></span>
+                  <span class="ratio-card__text"><strong>16:9</strong><span>横屏</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="docs-footer">manareel-design / components · forms</p>
+    </main>
+  </body>
+</html>

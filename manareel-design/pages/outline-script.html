@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ManaReel · 大纲与剧本</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+    <style>
+      /* ──────────────────────────────────────────────────────────
+         Project bar — 与 base-settings.html 对齐
+         ────────────────────────────────────────────────────────── */
+      .project-bar {
+        height: 56px;
+        display: flex; align-items: center;
+        padding: 0 1.4rem; gap: 1.2rem;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-faint);
+        position: sticky; top: 0; z-index: 30;
+      }
+      .project-bar__back {
+        background: transparent; border: 0;
+        color: var(--text-muted);
+        cursor: pointer; padding: 0.4rem;
+        display: inline-flex; align-items: center;
+        border-radius: var(--r-sm);
+      }
+      .project-bar__back:hover { color: var(--text); background: var(--surface-soft); }
+      .project-bar__title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .project-bar__title em {
+        font-family: var(--font-mono);
+        font-style: normal; font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.06em; margin-left: 0.4rem;
+      }
+      .project-bar__save {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        font-family: var(--font-mono); font-size: 0.72rem;
+        color: var(--success); letter-spacing: 0.05em;
+      }
+      .project-bar__save::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 50%; background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+      }
+      .project-bar__steps {
+        flex: 1;
+        display: flex; justify-content: center; gap: 0.4rem;
+      }
+      .project-step {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.42rem 0.95rem;
+        border-radius: var(--r-pill);
+        font-size: 0.84rem; font-weight: 500;
+        color: var(--text-muted);
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer; transition: all 0.15s;
+      }
+      .project-step:hover { color: var(--text); background: var(--surface-soft); }
+      .project-step.is-active {
+        color: var(--text);
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+      }
+      .project-step__dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--text-faint);
+      }
+      .project-step.is-active .project-step__dot {
+        background: var(--cyan-bright);
+        box-shadow: 0 0 8px var(--cyan-bright);
+      }
+      .project-step.is-done .project-step__dot { background: var(--success); }
+      .project-bar__open {
+        appearance: none;
+        font-family: var(--font-sans);
+        font-weight: 500; font-size: 0.84rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        padding: 0.42rem 0.9rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+      }
+      .project-bar__open:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.10);
+      }
+      .project-bar__progress {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-faint);
+        letter-spacing: 0.05em;
+        text-align: right; line-height: 1.3;
+      }
+      .project-bar__progress strong {
+        color: var(--cyan-bright); font-weight: 600;
+      }
+
+      /* ──────────────────────────────────────────────────────────
+         双栏布局：左 chat（沿用 base-settings）/ 右 outline
+         ────────────────────────────────────────────────────────── */
+      .stage {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        height: calc(100vh - 56px);
+        min-height: 640px;
+      }
+
+      /* 左：编剧助手（与 base-settings 完全相同） */
+      .agent {
+        display: flex; flex-direction: column;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border-right: 1px solid var(--border-faint);
+        min-height: 0;
+      }
+      .agent__head {
+        padding: 0.95rem 1.1rem 0.85rem;
+        border-bottom: 1px solid var(--border-faint);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .agent__head-title {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-weight: 600; font-size: 1rem; color: var(--text);
+      }
+      .agent__head-title svg { color: var(--cyan-bright); filter: drop-shadow(0 0 6px var(--cyan-bright)); }
+      .agent__balance {
+        font-family: var(--font-mono);
+        font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.06em;
+      }
+      .agent__balance strong { color: var(--cyan-bright); font-weight: 600; }
+      .agent__list {
+        flex: 1; min-height: 0; overflow-y: auto;
+        padding: 1.1rem 1.05rem;
+        display: flex; flex-direction: column; gap: 0.95rem;
+      }
+      .agent__list::-webkit-scrollbar { width: 8px; }
+      .agent__list::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+      .summary-msg {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.85rem 0.95rem;
+        font-size: 0.84rem; color: var(--text-soft); line-height: 1.65;
+      }
+      .applied {
+        align-self: flex-end;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-size: 0.74rem; color: var(--success);
+        background: rgba(74, 222, 128, 0.1);
+        border: 1px solid rgba(74, 222, 128, 0.3);
+        padding: 0.32rem 0.7rem;
+        border-radius: var(--r-pill);
+      }
+      .applied button {
+        background: transparent; border: 0;
+        color: var(--cyan-bright);
+        font-family: var(--font-sans);
+        font-size: 0.72rem; margin-left: 0.4rem; cursor: pointer;
+      }
+      .empty-warn {
+        background: rgba(251, 146, 60, 0.06);
+        border: 1px solid rgba(251, 146, 60, 0.3);
+        border-radius: var(--r-md);
+        padding: 0.95rem 1rem 1rem;
+      }
+      .empty-warn__title {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-weight: 600; font-size: 0.92rem;
+        color: #fdba74; margin: 0 0 0.3rem;
+      }
+      .empty-warn__sub {
+        font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.85rem;
+      }
+      .empty-warn__cta {
+        appearance: none; width: 100%;
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        color: #fff; font-family: var(--font-sans);
+        font-weight: 600; font-size: 0.85rem;
+        border: 0; padding: 0.55rem 1rem;
+        border-radius: var(--r-pill); cursor: pointer;
+        box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+      }
+      .empty-warn__cta:hover { box-shadow: 0 0 28px rgba(6, 182, 212, 0.7); }
+      .agent__add { align-self: flex-end; }
+      .agent__composer {
+        flex-shrink: 0;
+        padding: 0.7rem 1.05rem 1rem;
+        border-top: 1px solid var(--border-faint);
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* ──────────────────────────────────────────────────────────
+         右：大纲与剧本
+         ────────────────────────────────────────────────────────── */
+      .outline {
+        overflow-y: auto;
+        padding: 1.4rem 1.6rem 3rem;
+      }
+      .outline::-webkit-scrollbar { width: 8px; }
+      .outline::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+
+      .outline__bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; margin-bottom: 1.2rem;
+      }
+      .outline__title {
+        font-weight: 600; font-size: 1.25rem;
+        color: var(--text); margin: 0;
+      }
+      .outline__title::before {
+        content: ''; display: inline-block;
+        width: 6px; height: 6px;
+        background: var(--cyan-bright);
+        border-radius: 50%;
+        margin-right: 0.55rem;
+        vertical-align: middle;
+        box-shadow: 0 0 10px var(--cyan-bright);
+      }
+      .outline__actions {
+        display: inline-flex; flex-wrap: wrap; gap: 0.45rem;
+      }
+      .tool-btn {
+        appearance: none;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 0.8rem; font-weight: 500;
+        padding: 0.4rem 0.85rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .tool-btn:hover {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .tool-btn--primary {
+        background: var(--cyan-tint);
+        border-color: rgba(34, 211, 238, 0.45);
+        color: var(--cyan-50);
+      }
+      .tool-btn--primary:hover {
+        background: rgba(6, 182, 212, 0.3);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.3);
+      }
+      .tool-btn svg { width: 14px; height: 14px; }
+
+      /* 项目概览大卡 — 紫青渐变左缘 */
+      .overview {
+        position: relative;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 1.3rem 1.5rem 1.5rem;
+        margin-bottom: 1.4rem;
+        overflow: hidden;
+      }
+      .overview::before {
+        content: '';
+        position: absolute; left: 0; top: 0; bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg,
+          var(--fuchsia) 0%,
+          var(--cyan-bright) 100%);
+        box-shadow: 0 0 18px rgba(192, 38, 211, 0.5);
+      }
+      .overview__title {
+        font-weight: 600; font-size: 1.05rem;
+        color: var(--text); margin: 0 0 1rem;
+      }
+      .overview__group { margin-bottom: 1rem; }
+      .overview__group:last-of-type { margin-bottom: 1.2rem; }
+      .overview__label {
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--fuchsia);
+        letter-spacing: 0.005em;
+        margin: 0 0 0.5rem;
+      }
+      .overview__text {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--text-soft);
+        line-height: 1.7;
+      }
+      .overview__stats {
+        display: flex; flex-wrap: wrap; gap: 0.5rem;
+      }
+      .stat-pill {
+        display: inline-flex; align-items: center;
+        padding: 0.45rem 0.95rem;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.86rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: var(--r-pill);
+      }
+
+      /* 集卡片 */
+      .ep-card {
+        position: relative;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 1rem 1.3rem 1rem;
+        margin-bottom: 0.85rem;
+        overflow: hidden;
+        transition: all 0.18s;
+      }
+      .ep-card::before {
+        content: '';
+        position: absolute; left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: var(--cyan-bright);
+        opacity: 0.7;
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+      }
+      .ep-card:hover {
+        border-color: rgba(34, 211, 238, 0.45);
+        box-shadow: var(--shadow-cyan);
+      }
+      .ep-card__head {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 0.45rem;
+      }
+      .ep-card__title {
+        font-size: 1.05rem; font-weight: 700;
+        color: var(--text);
+        display: inline-flex; align-items: baseline; gap: 0.55rem;
+      }
+      .ep-card__title em {
+        font-style: normal;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--cyan-bright);
+        letter-spacing: 0.06em;
+      }
+      .ep-card__more {
+        background: transparent; border: 0;
+        color: var(--text-faint);
+        cursor: pointer;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+      }
+      .ep-card__more:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .ep-card__desc {
+        margin: 0 0 0.7rem;
+        font-size: 0.86rem;
+        color: var(--text-soft);
+        line-height: 1.65;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .ep-card__desc--empty {
+        color: var(--text-faint);
+        font-style: italic;
+      }
+      .ep-card__pills {
+        display: inline-flex; flex-wrap: wrap; gap: 0.4rem;
+        margin-bottom: 0.85rem;
+      }
+      .ep-pill {
+        display: inline-flex; align-items: center;
+        padding: 0.28rem 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        border-radius: var(--r-pill);
+        letter-spacing: 0.04em;
+      }
+      .ep-pill--time {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: var(--text-soft);
+      }
+      .ep-pill--script-done {
+        background: rgba(74, 222, 128, 0.14);
+        border: 1px solid rgba(74, 222, 128, 0.4);
+        color: var(--success);
+      }
+      .ep-pill--script-pending {
+        background: rgba(251, 146, 60, 0.14);
+        border: 1px solid rgba(251, 146, 60, 0.4);
+        color: #fdba74;
+      }
+      .ep-pill--video {
+        background: var(--cyan-tint);
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        color: var(--cyan-50);
+      }
+      .ep-card__actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem;
+      }
+      .action-bar {
+        appearance: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: 0.45rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed var(--border);
+        color: var(--text-soft);
+        font-family: var(--font-sans);
+        font-size: 0.85rem; font-weight: 500;
+        padding: 0.55rem 1rem;
+        border-radius: var(--r-sm);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .action-bar:hover {
+        border-color: var(--cyan-bright);
+        border-style: solid;
+        color: var(--cyan-bright);
+        background: rgba(6, 182, 212, 0.06);
+      }
+      .action-split {
+        display: inline-flex;
+        background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+        border-radius: var(--r-sm);
+        overflow: hidden;
+      }
+      .action-split__main,
+      .action-split__more {
+        appearance: none;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font-family: var(--font-sans);
+        font-size: 0.85rem; font-weight: 600;
+        padding: 0.55rem 1rem;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+      }
+      .action-split__more {
+        padding: 0.55rem 0.65rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .action-split:hover { box-shadow: 0 0 18px rgba(6, 182, 212, 0.5); }
+
+      @media (max-width: 1100px) {
+        .stage { grid-template-columns: 380px 1fr; }
+        .ep-card__actions { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 800px) {
+        .stage { grid-template-columns: 1fr; }
+        .agent { display: none; }
+      }
+
+      .docs-back {
+        position: fixed; top: 0.9rem; right: 1rem; z-index: 60;
+        font-family: var(--font-mono); font-size: 0.7rem;
+        color: var(--text-faint);
+        background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        padding: 0.32rem 0.85rem; border-radius: var(--r-pill);
+        text-decoration: none; letter-spacing: 0.05em;
+      }
+      .docs-back:hover { color: var(--cyan-bright); border-color: var(--border-strong); }
+    </style>
+  </head>
+  <body>
+    <a class="docs-back" href="../index.html">← Design System</a>
+
+    <header class="project-bar">
+      <button class="project-bar__back" aria-label="返回">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <div class="project-bar__title">
+        霓虹残码：义肢里的姐姐
+        <em>· proj_kqvbt</em>
+      </div>
+      <span class="project-bar__save">已保存</span>
+
+      <div class="project-bar__steps" role="tablist">
+        <button class="project-step is-done" role="tab"><span class="project-step__dot"></span>基础设定</button>
+        <button class="project-step is-active" role="tab"><span class="project-step__dot"></span>大纲与剧本</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>角色</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>场景</button>
+        <button class="project-step" role="tab"><span class="project-step__dot"></span>道具</button>
+      </div>
+
+      <button class="project-bar__open">打开项目画板</button>
+      <div class="project-bar__progress">
+        筹备 <strong>3 / 5</strong><br />
+        还差: 角色、场景
+      </div>
+    </header>
+
+    <div class="stage">
+      <!-- 左：编剧助手 -->
+      <aside class="agent" aria-label="agent">
+        <div class="agent__head">
+          <div class="agent__head-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+            AI 编剧助手
+          </div>
+          <span class="agent__balance">余额 <strong>0</strong></span>
+        </div>
+
+        <div class="agent__list">
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div>
+              <div class="msg__bubble">
+                <strong>全部完成！</strong>《霓虹残码：义肢里的姐姐》忠实还原制作已全部就绪。<br>
+                · 大纲：5 集（庶子赴边 → 沙丘惊变 → 怒杀赵合 → 咸阳暗局 → 剑出天牢）<br>
+                · 角色：15 个，场景：9 处 / 道具：8 件<br>
+                · 分场剧本：5 集共 30 个 Beat，总时长约 <em style="font-style:normal; color:var(--cyan-bright); font-weight:600">458 秒</em>
+              </div>
+              <div class="msg__meta"><strong>ManaReel</strong>11:48 · 已读完</div>
+            </div>
+          </div>
+
+          <span class="applied">
+            ✓ 已应用到工作台
+            <button>重新应用</button>
+          </span>
+
+          <div class="msg msg--ai">
+            <span class="msg__avatar">M</span>
+            <div class="msg__bubble">
+              项目已完整生成，接下来你想做什么？
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem">
+                <button class="chip-btn">直接进入视频生成</button>
+                <button class="chip-btn">查看并调整某集分场剧本</button>
+                <button class="chip-btn">修改某个角色 / 场景设定</button>
+                <button class="chip-btn">修改某集大纲内容</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-warn">
+            <p class="empty-warn__title">⚠ 积分不足，Agent 已暂停创作</p>
+            <p class="empty-warn__sub">充值后将自动恢复刚才的创作任务</p>
+            <button class="empty-warn__cta">立即充值</button>
+          </div>
+
+          <button class="btn btn--ghost btn--sm agent__add">＋ 再增加一集</button>
+        </div>
+
+        <div class="agent__composer">
+          <div class="chat-input">
+            <textarea placeholder="积分不足，请先充值..."></textarea>
+            <div class="chat-input__bar">
+              <div class="chat-input__chips">
+                <button class="chip-btn">📎 附件</button>
+                <button class="chip-btn">⚙ 顶级编剧 ▾</button>
+              </div>
+              <button class="send-btn" aria-label="发送" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右：大纲与剧本 -->
+      <main class="outline" aria-label="outline">
+        <div class="outline__bar">
+          <h2 class="outline__title">大纲</h2>
+          <div class="outline__actions">
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              添加分集
+            </button>
+            <button class="tool-btn tool-btn--primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 11l6.5 2.5L12 20l2.5-6.5L21 11l-6.5-2.5Z"/></svg>
+              AI 优化大纲
+            </button>
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              导出剧本与资产
+            </button>
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              分场列表
+            </button>
+            <button class="tool-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              悬念链
+            </button>
+          </div>
+        </div>
+
+        <!-- 项目概览 -->
+        <article class="overview">
+          <h3 class="overview__title">项目概览</h3>
+
+          <div class="overview__group">
+            <p class="overview__label">一句话故事</p>
+            <p class="overview__text">穿越重生的历史教师嬴昭，在秦帝国覆灭前夜被迫承担逆转历史的使命，用超越时代的力量对抗权谋暗局、拯救注定的死局。</p>
+          </div>
+
+          <div class="overview__group">
+            <p class="overview__label">大期待</p>
+            <p class="overview__text">穿越少年以系统加持的超能力对抗帝国权谋，从被贬低的「废物庶子」逆转为率兵起义的战神，在热血复仇与改变历史的抉择中承载帝国命运。</p>
+          </div>
+
+          <div class="overview__stats">
+            <span class="stat-pill">6 集</span>
+            <span class="stat-pill">7m</span>
+            <span class="stat-pill">17 角色</span>
+            <span class="stat-pill">9 场景</span>
+          </div>
+        </article>
+
+        <!-- EP1 -->
+        <article class="ep-card">
+          <div class="ep-card__head">
+            <div class="ep-card__title">
+              <em>EP1</em>未命名
+            </div>
+            <button class="ep-card__more">⋯</button>
+          </div>
+          <p class="ep-card__desc ep-card__desc--empty">暂无摘要</p>
+          <div class="ep-card__pills">
+            <span class="ep-pill ep-pill--time">60s</span>
+            <span class="ep-pill ep-pill--script-pending">剧本未完成</span>
+          </div>
+          <div class="ep-card__actions">
+            <button class="action-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              点击编辑详细剧本
+            </button>
+            <div class="action-split">
+              <button class="action-split__main">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                进入视频生成环节
+              </button>
+              <button class="action-split__more" aria-label="更多">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- EP2 -->
+        <article class="ep-card">
+          <div class="ep-card__head">
+            <div class="ep-card__title">
+              <em>EP2</em>庶子赴边
+            </div>
+            <button class="ep-card__more">⋯</button>
+          </div>
+          <p class="ep-card__desc">秦始皇三十七年，始皇帝命扶苏率蒙恬赴上郡练兵，扶苏请旨带庶弟嬴昭同行，始皇当众嘲讽其为「只会举鼎的废物」后勉强应允。寒酸小院中，穿越两年的嬴昭暗下决心改变命运。血影卫破门宣旨命其赴上郡，嬴昭瞳孔骤缩——历史的死局已经启动。</p>
+          <div class="ep-card__pills">
+            <span class="ep-pill ep-pill--time">120s</span>
+            <span class="ep-pill ep-pill--script-done">剧本完成（6 个分场）</span>
+            <span class="ep-pill ep-pill--video">视频 6 / 6</span>
+          </div>
+          <div class="ep-card__actions">
+            <button class="action-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              查看 / 编辑详细剧本
+            </button>
+            <div class="action-split">
+              <button class="action-split__main">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                进入视频生成环节
+              </button>
+              <button class="action-split__more" aria-label="更多">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- EP3 -->
+        <article class="ep-card">
+          <div class="ep-card__head">
+            <div class="ep-card__title">
+              <em>EP3</em>沙丘惊变
+            </div>
+            <button class="ep-card__more">⋯</button>
+          </div>
+          <p class="ep-card__desc">上郡校场，嬴昭徒手劈碎巨石震惊众将却仍被视为莽夫。沙丘行宫始皇驾崩，赵高胁迫李斯连夜伪造遗诏，矫诏送上郡：赐扶苏自尽、蒙恬下狱。嬴昭拼死阻拦怒孔「这是矫诏」，扶苏含泪道「父命不可违」，一剑自刎于嬴昭怀中，鲜血染红嬴昭双手。</p>
+          <div class="ep-card__pills">
+            <span class="ep-pill ep-pill--time">60s</span>
+            <span class="ep-pill ep-pill--script-done">剧本完成（6 个分场）</span>
+            <span class="ep-pill ep-pill--video">视频 1 / 6</span>
+          </div>
+          <div class="ep-card__actions">
+            <button class="action-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              查看 / 编辑详细剧本
+            </button>
+            <div class="action-split">
+              <button class="action-split__main">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                进入视频生成环节
+              </button>
+              <button class="action-split__more" aria-label="更多">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- EP4 -->
+        <article class="ep-card">
+          <div class="ep-card__head">
+            <div class="ep-card__title">
+              <em>EP4</em>怒杀赵合
+            </div>
+            <button class="ep-card__more">⋯</button>
+          </div>
+          <p class="ep-card__desc">国运系统激活，嬴昭修为直升先天境巅峰。赵高亲弟赵合率二十五名大秦龙骑、百名禁军围杀嬴昭——嬴昭一人从府内杀到府外，一掌捏碎宗师境赵合的咽喉，提着血淋淋的人头站在三万长城军阵前。长城军被恐怖杀气震慑，纷纷单膝跪地归顺。嬴昭将扶苏灵柩置于高台，当众誓师起兵清君侧。</p>
+          <div class="ep-card__pills">
+            <span class="ep-pill ep-pill--time">60s</span>
+            <span class="ep-pill ep-pill--script-done">剧本完成（6 个分场）</span>
+            <span class="ep-pill ep-pill--video">视频 0 / 6</span>
+          </div>
+          <div class="ep-card__actions">
+            <button class="action-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              查看 / 编辑详细剧本
+            </button>
+            <div class="action-split">
+              <button class="action-split__main">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                进入视频生成环节
+              </button>
+              <button class="action-split__more" aria-label="更多">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- EP5 -->
+        <article class="ep-card">
+          <div class="ep-card__head">
+            <div class="ep-card__title">
+              <em>EP5</em>咸阳暗局
+            </div>
+            <button class="ep-card__more">⋯</button>
+          </div>
+          <p class="ep-card__desc">消息传到咸阳朝堂引起震动，胡亥、李斯、赵高慌忙商议对策。赵高献策勾结匈奴义曼单于南下围剿嬴昭，许诺割让上郡、河内、代郡三郡之地，胡亥被说服同意。随后赵高来到天牢，嘲讽被关押十年的天下第一剑客盖聂。</p>
+          <div class="ep-card__pills">
+            <span class="ep-pill ep-pill--time">60s</span>
+            <span class="ep-pill ep-pill--script-done">剧本完成（5 个分场）</span>
+            <span class="ep-pill ep-pill--video">视频 0 / 5</span>
+          </div>
+          <div class="ep-card__actions">
+            <button class="action-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              查看 / 编辑详细剧本
+            </button>
+            <div class="action-split">
+              <button class="action-split__main">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                进入视频生成环节
+              </button>
+              <button class="action-split__more" aria-label="更多">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- EP6 -->
+        <article class="ep-card">
+          <div class="ep-card__head">
+            <div class="ep-card__title">
+              <em>EP6</em>剑出天牢
+            </div>
+            <button class="ep-card__more">⋯</button>
+          </div>
+          <p class="ep-card__desc">赵高以燕嬴为要挟迫使盖聂接下刺杀嬴昭的任务，并赐予他削铁断金剑易水寒。盖聂一剑斩断锁链瞬间消失于天牢，承诺三日内提头回来。同时嬴昭在上郡突破修炼至第三重，胸海中国运系统突然响起，传达神秘使命。</p>
+          <div class="ep-card__pills">
+            <span class="ep-pill ep-pill--time">60s</span>
+            <span class="ep-pill ep-pill--script-done">剧本完成（7 个分场）</span>
+            <span class="ep-pill ep-pill--video">视频 0 / 7</span>
+          </div>
+          <div class="ep-card__actions">
+            <button class="action-bar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              查看 / 编辑详细剧本
+            </button>
+            <div class="action-split">
+              <button class="action-split__main">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                进入视频生成环节
+              </button>
+              <button class="action-split__more" aria-label="更多">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('textarea').forEach((t) => {
+        t.addEventListener('input', () => {
+          t.style.height = 'auto';
+          t.style.height = t.scrollHeight + 'px';
+        });
+      });
+    </script>
+  </body>
+</html>
